@@ -33,7 +33,7 @@ The plugin supports the following commands:
 2. **Files to install:**
    ```
    addons/amxmodx/plugins/resetscore_reapi.amxx
-   addons/amxmodx/data/lang/resetscore.txt (English and Russia localization by default)
+   addons/amxmodx/data/lang/resetscore.txt
    ```
 
 3. **Add to plugins.ini:**
