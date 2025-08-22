@@ -27,8 +27,8 @@ The plugin supports the following commands:
 ## Installation
 
 1. **Requirements:**
-	- AMX Mod X 1.9.0 or higher
-	- ReAPI module
+   - AMX Mod X 1.9.0 or higher
+   - ReAPI module
 
 2. **Files to install:**
    ```
