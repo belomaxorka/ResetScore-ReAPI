@@ -35,10 +35,11 @@ Only `addons/` gets into the archives; everything else is marked `export-ignore`
 - Every message goes through the language file, printed with `%l`.
 - Chat messages look the same in all plugins: `^1[^4PluginName^1] ^3Message`. The brackets have the default chat color, the plugin name is green, the message has the color of the player's team.
 - The plugin name in the tag is a cvar. The brackets and colors are added by the code, so language files contain only text.
-- All languages have the same keys with the same format specifiers.
+- `[en]` has every message, the other languages are translated from it with the same format specifiers. All languages AMX Mod X ships with are complete before a release.
+- New languages are welcome, an unfinished one too: AMX Mod X shows the server language or English instead of a missing text. Leave a missing key out, do not copy the English text.
 - A chat line is at most 187 bytes. Cyrillic letters take two bytes each, Chinese characters three.
 
-`python tests/check_lang.py` checks all of this.
+`python tests/check_lang.py` checks this and shows what is not translated.
 
 ## Tests
 

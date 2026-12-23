@@ -14,7 +14,7 @@ Versions follow [semantic versioning](https://semver.org).
 - `rs_cooldown`: delay between two resets by the same player, 3 seconds by default.
 - `rs_hide_chat`: hides the `/rs` command from the chat.
 - `rs_tag`: tag before the messages.
-- Messages in all 25 languages AMX Mod X ships with.
+- Translations into the languages AMX Mod X ships with.
 - A message when there is nothing to reset. The scoreboard is not sent to everyone in that case.
 
 ### Changed
