@@ -1,3 +1,6 @@
+// Copyright (c) 2024 Roman Kelesidis (belomaxorka)
+// Released under the MIT License: https://github.com/belomaxorka/ResetScore-ReAPI/blob/main/LICENSE
+
 #include <amxmodx>
 #include <reapi>
 
@@ -14,6 +17,7 @@ new Float:g_flNextReset[MAX_PLAYERS + 1];
 
 new Float:g_flCooldown;
 new bool:g_bHideChat;
+new g_szTag[32];
 
 public plugin_init()
 {
@@ -27,6 +31,7 @@ public plugin_init()
 
 	bind_pcvar_float(create_cvar("rs_cooldown", "3.0", _, "Delay in seconds between two resets by the same player, 0 to disable", true, 0.0), g_flCooldown);
 	bind_pcvar_num(create_cvar("rs_hide_chat", "0", _, "Hide the /rs command from the chat", true, 0.0, true, 1.0), g_bHideChat);
+	bind_pcvar_string(create_cvar("rs_tag", "[ResetScore]", _, "Tag before the messages, empty for no tag"), g_szTag, charsmax(g_szTag));
 	AutoExecConfig(true, "resetscore");
 
 	g_iMsgScoreInfo = get_user_msgid("ScoreInfo");
@@ -64,13 +69,13 @@ ResetScore(const id)
 
 	if (flTimeLeft > 0.0)
 	{
-		client_print_color(id, print_team_default, "%l %l", "RS_TAG", "RS_COOLDOWN", floatround(flTimeLeft, floatround_ceil));
+		Print(id, "%l", "RS_COOLDOWN", floatround(flTimeLeft, floatround_ceil));
 		return;
 	}
 
 	if (!HasScore(id))
 	{
-		client_print_color(id, print_team_default, "%l %l", "RS_TAG", "RS_NOTHING");
+		Print(id, "%l", "RS_NOTHING");
 		return;
 	}
 
@@ -80,8 +85,24 @@ ResetScore(const id)
 
 	g_flNextReset[id] = get_gametime() + g_flCooldown;
 
-	client_print_color(id, print_team_default, "%l %l", "RS_TAG", "RS_SUCCESS");
+	Print(id, "%l", "RS_SUCCESS");
 	client_cmd(id, "spk %s", SOUND_RESET);
+}
+
+Print(const id, const szFormat[], any:...)
+{
+	new szMessage[192];
+	SetGlobalTransTarget(id);
+	vformat(szMessage, charsmax(szMessage), szFormat, 3);
+
+	if (g_szTag[0])
+	{
+		client_print_color(id, print_team_default, "^4%s ^1%s", g_szTag, szMessage);
+	}
+	else
+	{
+		client_print_color(id, print_team_default, "%s", szMessage);
+	}
 }
 
 bool:HasScore(const id)

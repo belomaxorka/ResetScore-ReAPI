@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 CHAT_LIMIT = 187
+TAG_LENGTH = 34  # longest tag in g_szTag, two color codes and a space
 MAX_NUMBER = len("-2147483648")
 ROOT = Path(__file__).resolve().parent.parent / "addons/amxmodx"
 SPECIFIER = re.compile(r"%(?:%|[-+0-9.]*[a-zA-Z])")
@@ -47,11 +48,10 @@ def check(path):
     for code, texts in languages.items():
         if texts.keys() != english.keys():
             errors.append(f"{path.name}: [{code}] keys differ from [en]: {sorted(texts.keys() ^ english.keys())}")
-        tag = max((chat_length(t) + 1 for k, t in texts.items() if k.endswith("_TAG")), default=0)
         for key, text in texts.items():
             if SPECIFIER.findall(text) != SPECIFIER.findall(english.get(key, text)):
                 errors.append(f"{path.name}: [{code}] {key}: format specifiers differ from [en]")
-            if tag + chat_length(text) > CHAT_LIMIT:
+            if TAG_LENGTH + chat_length(text) > CHAT_LIMIT:
                 errors.append(f"{path.name}: [{code}] {key}: longer than {CHAT_LIMIT} bytes")
     print(f"{path.name}: {len(languages)} languages, {len(english)} keys")
 

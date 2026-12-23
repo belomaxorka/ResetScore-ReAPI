@@ -8,7 +8,7 @@ AMX Mod X plugin for Counter-Strike 1.6 that lets players reset their own score 
 
 - Resets frags and deaths and updates the scoreboard for everyone at once
 - Works from the console, the chat and the team chat
-- Configurable cooldown between resets
+- Configurable cooldown between resets and message tag
 - Messages in 25 languages, every language AMX Mod X ships with
 
 ## Requirements
@@ -48,6 +48,7 @@ The plugin creates `addons/amxmodx/configs/plugins/resetscore.cfg` on the first 
 | --- | --- | --- |
 | `rs_cooldown` | `3.0` | Delay in seconds between two resets by the same player, `0` to disable |
 | `rs_hide_chat` | `0` | Hide the `/rs` command from the chat |
+| `rs_tag` | `[ResetScore]` | Tag before the messages, up to 31 bytes, empty for no tag |
 
 An existing config is never overwritten. To get cvars added by a newer version, delete the file or add them by hand.
 
@@ -59,6 +60,6 @@ All messages are in `addons/amxmodx/data/lang/resetscore.txt`. Corrections from 
 
 Compile `addons/amxmodx/scripting/resetscore.sma` with `amxxpc`, with the ReAPI include files in the include path. Builds, tests and releases are automated, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Author
+## License
 
-[belomaxorka](https://github.com/belomaxorka)
+[MIT](LICENSE), Copyright (c) 2024 Roman Kelesidis ([belomaxorka](https://github.com/belomaxorka))

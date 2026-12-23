@@ -54,6 +54,10 @@ public TestCommands()
 	Check(get_cvar_float("rs_cooldown") == 3.0, "default cooldown is 3 seconds");
 	Check(get_cvar_num("rs_hide_chat") == 0, "chat command is visible by default");
 
+	new szTag[32];
+	get_cvar_string("rs_tag", szTag, charsmax(szTag));
+	Check(bool:equal(szTag, "[ResetScore]"), "default tag is [ResetScore] (%s)", szTag);
+
 	set_cvar_float("rs_cooldown", 0.0);
 	g_iT = CreateBot("Terrorist", TEAM_TERRORIST);
 	g_iCT = CreateBot("CounterTerrorist", TEAM_CT);

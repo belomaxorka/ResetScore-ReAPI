@@ -16,6 +16,7 @@ Only `addons/` gets into the archives; everything else is marked `export-ignore`
 ## Code
 
 - Start with `#pragma semicolon 1`. The build fails on any compiler warning.
+- Put the copyright and license in the first lines of the source.
 - Keep the name, version and author in `PLUGIN_NAME`, `PLUGIN_VERSION` and `PLUGIN_AUTHOR`. The release takes the version from there.
 - Indent with tabs, put braces on their own lines.
 - Name functions in `PascalCase` and globals with a prefix: `g_i` integer, `g_fl` float, `g_b` boolean.
@@ -32,6 +33,7 @@ Only `addons/` gets into the archives; everything else is marked `export-ignore`
 ## Translations
 
 - Every message goes through the language file, printed with `%l`.
+- The tag before the messages is a cvar with the plugin name in square brackets by default.
 - All languages have the same keys with the same format specifiers.
 - A chat line is at most 187 bytes. Cyrillic letters take two bytes each, Chinese characters three.
 

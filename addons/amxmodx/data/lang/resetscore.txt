@@ -1,149 +1,124 @@
 [en]
-RS_TAG = ^4*
-RS_SUCCESS = ^1You have reset your score!
-RS_NOTHING = ^1Your score is already zero.
-RS_COOLDOWN = ^1Please wait %d sec. before the next reset.
+RS_SUCCESS = You have reset your score!
+RS_NOTHING = Your score is already zero.
+RS_COOLDOWN = Please wait %d sec. before the next reset.
 
 [de]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Du hast deinen Punktestand zurückgesetzt!
-RS_NOTHING = ^1Dein Punktestand ist bereits null.
-RS_COOLDOWN = ^1Bitte warte noch %d Sek. bis zum nächsten Zurücksetzen.
+RS_SUCCESS = Du hast deinen Punktestand zurückgesetzt!
+RS_NOTHING = Dein Punktestand ist bereits null.
+RS_COOLDOWN = Bitte warte noch %d Sek. bis zum nächsten Zurücksetzen.
 
 [sr]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Resetovali ste svoj skor!
-RS_NOTHING = ^1Vaš skor je već nula.
-RS_COOLDOWN = ^1Sačekajte %d sek. pre sledećeg resetovanja.
+RS_SUCCESS = Resetovali ste svoj skor!
+RS_NOTHING = Vaš skor je već nula.
+RS_COOLDOWN = Sačekajte %d sek. pre sledećeg resetovanja.
 
 [tr]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Skorunuzu sıfırladınız!
-RS_NOTHING = ^1Skorunuz zaten sıfır.
-RS_COOLDOWN = ^1Tekrar sıfırlamak için %d sn. bekleyin.
+RS_SUCCESS = Skorunuzu sıfırladınız!
+RS_NOTHING = Skorunuz zaten sıfır.
+RS_COOLDOWN = Tekrar sıfırlamak için %d sn. bekleyin.
 
 [fr]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Vous avez réinitialisé votre score !
-RS_NOTHING = ^1Votre score est déjà à zéro.
-RS_COOLDOWN = ^1Veuillez patienter %d s avant la prochaine réinitialisation.
+RS_SUCCESS = Vous avez réinitialisé votre score !
+RS_NOTHING = Votre score est déjà à zéro.
+RS_COOLDOWN = Veuillez patienter %d s avant la prochaine réinitialisation.
 
 [sv]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Du har nollställt din poäng!
-RS_NOTHING = ^1Din poäng är redan noll.
-RS_COOLDOWN = ^1Vänta %d sek. före nästa nollställning.
+RS_SUCCESS = Du har nollställt din poäng!
+RS_NOTHING = Din poäng är redan noll.
+RS_COOLDOWN = Vänta %d sek. före nästa nollställning.
 
 [da]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Du har nulstillet din score!
-RS_NOTHING = ^1Din score er allerede nul.
-RS_COOLDOWN = ^1Vent %d sek. før næste nulstilling.
+RS_SUCCESS = Du har nulstillet din score!
+RS_NOTHING = Din score er allerede nul.
+RS_COOLDOWN = Vent %d sek. før næste nulstilling.
 
 [pl]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Twój wynik został zresetowany!
-RS_NOTHING = ^1Twój wynik jest już zerowy.
-RS_COOLDOWN = ^1Poczekaj %d sek. przed kolejnym resetem.
+RS_SUCCESS = Twój wynik został zresetowany!
+RS_NOTHING = Twój wynik jest już zerowy.
+RS_COOLDOWN = Poczekaj %d sek. przed kolejnym resetem.
 
 [nl]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Je hebt je score gereset!
-RS_NOTHING = ^1Je score staat al op nul.
-RS_COOLDOWN = ^1Wacht nog %d sec. voor de volgende reset.
+RS_SUCCESS = Je hebt je score gereset!
+RS_NOTHING = Je score staat al op nul.
+RS_COOLDOWN = Wacht nog %d sec. voor de volgende reset.
 
 [es]
-RS_TAG = ^4*
-RS_SUCCESS = ^1¡Has reiniciado tu puntuación!
-RS_NOTHING = ^1Tu puntuación ya está a cero.
-RS_COOLDOWN = ^1Espera %d s antes del próximo reinicio.
+RS_SUCCESS = ¡Has reiniciado tu puntuación!
+RS_NOTHING = Tu puntuación ya está a cero.
+RS_COOLDOWN = Espera %d s antes del próximo reinicio.
 
 [bp]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Você zerou a sua pontuação!
-RS_NOTHING = ^1Sua pontuação já está zerada.
-RS_COOLDOWN = ^1Aguarde %d s antes de zerar novamente.
+RS_SUCCESS = Você zerou a sua pontuação!
+RS_NOTHING = Sua pontuação já está zerada.
+RS_COOLDOWN = Aguarde %d s antes de zerar novamente.
 
 [cz]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Tvé skóre bylo vynulováno!
-RS_NOTHING = ^1Tvé skóre už je nulové.
-RS_COOLDOWN = ^1Počkej %d s před dalším vynulováním.
+RS_SUCCESS = Tvé skóre bylo vynulováno!
+RS_NOTHING = Tvé skóre už je nulové.
+RS_COOLDOWN = Počkej %d s před dalším vynulováním.
 
 [fi]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Nollasit pisteesi!
-RS_NOTHING = ^1Pisteesi ovat jo nollassa.
-RS_COOLDOWN = ^1Odota %d s ennen seuraavaa nollausta.
+RS_SUCCESS = Nollasit pisteesi!
+RS_NOTHING = Pisteesi ovat jo nollassa.
+RS_COOLDOWN = Odota %d s ennen seuraavaa nollausta.
 
 [bg]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Резултатът ви е нулиран!
-RS_NOTHING = ^1Резултатът ви вече е нула.
-RS_COOLDOWN = ^1Изчакайте %d сек. преди следващото нулиране.
+RS_SUCCESS = Резултатът ви е нулиран!
+RS_NOTHING = Резултатът ви вече е нула.
+RS_COOLDOWN = Изчакайте %d сек. преди следващото нулиране.
 
 [ro]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Ți-ai resetat scorul!
-RS_NOTHING = ^1Scorul tău este deja zero.
-RS_COOLDOWN = ^1Așteaptă %d sec. până la următoarea resetare.
+RS_SUCCESS = Ți-ai resetat scorul!
+RS_NOTHING = Scorul tău este deja zero.
+RS_COOLDOWN = Așteaptă %d sec. până la următoarea resetare.
 
 [hu]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Lenulláztad a pontszámodat!
-RS_NOTHING = ^1A pontszámod már nulla.
-RS_COOLDOWN = ^1Várj még %d mp-et a következő nullázásig.
+RS_SUCCESS = Lenulláztad a pontszámodat!
+RS_NOTHING = A pontszámod már nulla.
+RS_COOLDOWN = Várj még %d mp-et a következő nullázásig.
 
 [lt]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Jūsų rezultatas anuliuotas!
-RS_NOTHING = ^1Jūsų rezultatas jau yra nulinis.
-RS_COOLDOWN = ^1Palaukite %d sek. prieš kitą anuliavimą.
+RS_SUCCESS = Jūsų rezultatas anuliuotas!
+RS_NOTHING = Jūsų rezultatas jau yra nulinis.
+RS_COOLDOWN = Palaukite %d sek. prieš kitą anuliavimą.
 
 [sk]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Tvoje skóre bolo vynulované!
-RS_NOTHING = ^1Tvoje skóre je už nulové.
-RS_COOLDOWN = ^1Počkaj %d s pred ďalším vynulovaním.
+RS_SUCCESS = Tvoje skóre bolo vynulované!
+RS_NOTHING = Tvoje skóre je už nulové.
+RS_COOLDOWN = Počkaj %d s pred ďalším vynulovaním.
 
 [mk]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Вашиот резултат е ресетиран!
-RS_NOTHING = ^1Вашиот резултат веќе е нула.
-RS_COOLDOWN = ^1Почекајте %d сек. пред следното ресетирање.
+RS_SUCCESS = Вашиот резултат е ресетиран!
+RS_NOTHING = Вашиот резултат веќе е нула.
+RS_COOLDOWN = Почекајте %d сек. пред следното ресетирање.
 
 [hr]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Vaš rezultat je poništen!
-RS_NOTHING = ^1Vaš rezultat je već nula.
-RS_COOLDOWN = ^1Pričekajte %d s prije sljedećeg poništavanja.
+RS_SUCCESS = Vaš rezultat je poništen!
+RS_NOTHING = Vaš rezultat je već nula.
+RS_COOLDOWN = Pričekajte %d s prije sljedećeg poništavanja.
 
 [bs]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Vaš rezultat je poništen!
-RS_NOTHING = ^1Vaš rezultat je već nula.
-RS_COOLDOWN = ^1Sačekajte %d s prije sljedećeg poništavanja.
+RS_SUCCESS = Vaš rezultat je poništen!
+RS_NOTHING = Vaš rezultat je već nula.
+RS_COOLDOWN = Sačekajte %d s prije sljedećeg poništavanja.
 
 [ru]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Ваш счет успешно обнулен!
-RS_NOTHING = ^1Ваш счет уже равен нулю.
-RS_COOLDOWN = ^1Подождите %d сек. перед следующим сбросом.
+RS_SUCCESS = Ваш счет успешно обнулен!
+RS_NOTHING = Ваш счет уже равен нулю.
+RS_COOLDOWN = Подождите %d сек. перед следующим сбросом.
 
 [cn]
-RS_TAG = ^4*
-RS_SUCCESS = ^1您的分数已重置！
-RS_NOTHING = ^1您的分数已经是零。
-RS_COOLDOWN = ^1请等待 %d 秒后再重置。
+RS_SUCCESS = 您的分数已重置！
+RS_NOTHING = 您的分数已经是零。
+RS_COOLDOWN = 请等待 %d 秒后再重置。
 
 [al]
-RS_TAG = ^4*
-RS_SUCCESS = ^1Rezultati juaj u rivendos në zero!
-RS_NOTHING = ^1Rezultati juaj është tashmë zero.
-RS_COOLDOWN = ^1Prisni %d sek. para rivendosjes së radhës.
+RS_SUCCESS = Rezultati juaj u rivendos në zero!
+RS_NOTHING = Rezultati juaj është tashmë zero.
+RS_COOLDOWN = Prisni %d sek. para rivendosjes së radhës.
 
 [pt]
-RS_TAG = ^4*
-RS_SUCCESS = ^1A sua pontuação foi reposta a zero!
-RS_NOTHING = ^1A sua pontuação já está a zero.
-RS_COOLDOWN = ^1Aguarde %d s antes de a repor novamente.
+RS_SUCCESS = A sua pontuação foi reposta a zero!
+RS_NOTHING = A sua pontuação já está a zero.
+RS_COOLDOWN = Aguarde %d s antes de a repor novamente.
