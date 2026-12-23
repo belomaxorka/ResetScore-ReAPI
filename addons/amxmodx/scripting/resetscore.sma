@@ -1,5 +1,5 @@
 // Copyright (c) 2024 Roman Kelesidis (belomaxorka)
-// Released under the MIT License: https://github.com/belomaxorka/ResetScore-ReAPI/blob/main/LICENSE
+// Released under the MIT License: https://github.com/slot32-amxx/resetscore/blob/main/LICENSE
 
 #include <amxmodx>
 #include <reapi>

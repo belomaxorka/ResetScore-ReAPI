@@ -48,6 +48,9 @@ jobs:
       - name: Package
         run: bash ci/package.sh
 
+      - name: Describe the release for the updater
+        run: python3 ci/manifest.py
+
       - uses: actions/cache@v6
         with:
           path: .server

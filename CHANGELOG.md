@@ -1,0 +1,38 @@
+# Changelog
+
+Versions follow [semantic versioning](https://semver.org).
+
+## 1.1.0 - 2026-12-23
+
+### Upgrading
+
+- Replace both `resetscore.amxx` and `data/lang/resetscore.txt`: the old language file does not have the new messages.
+- The tag before the messages has moved from the language file to the `rs_tag` cvar.
+
+### Added
+
+- `rs_cooldown`: delay between two resets by the same player, 3 seconds by default.
+- `rs_hide_chat`: hides the `/rs` command from the chat.
+- `rs_tag`: tag before the messages.
+- Messages in all 25 languages AMX Mod X ships with.
+- A message when there is nothing to reset. The scoreboard is not sent to everyone in that case.
+
+### Changed
+
+- Messages have the color of the player's team.
+- The plugin is now released under the MIT license.
+
+### Fixed
+
+- `rs` and `resetscore` in the console no longer answer "Unknown command".
+- The scoreboard update contains the real team of the player.
+
+## 1.0.1 - 2024-03-24
+
+### Added
+
+- Console commands `rs` and `resetscore`.
+
+## 1.0.0 - 2024-01-04
+
+First release: `/rs` in the chat, colored messages, language file, sound after a reset.
