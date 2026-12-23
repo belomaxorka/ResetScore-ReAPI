@@ -65,6 +65,14 @@ TestAccess()
 	Check(ResetsOwnScore(id), "one flag of several is enough");
 
 	set_cvar_string("rs_access", "");
+
+	for (new iPlace = 1; iPlace <= 2; iPlace++)
+	{
+		set_cvar_num("rs_message_place", iPlace);
+		Check(ResetsOwnScore(id), iPlace == 1 ? "resets with messages in the center" : "resets with messages on the screen");
+	}
+
+	set_cvar_num("rs_message_place", 0);
 }
 
 TestAdmin()

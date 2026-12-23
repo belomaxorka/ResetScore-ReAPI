@@ -14,7 +14,8 @@ AMX Mod X plugin for Counter-Strike 1.6 that lets players reset their own score 
 - Works from the console, the chat and the team chat
 - Admins can reset the score of another player
 - Resetting the own score can be limited to players with certain flags
-- Messages in the chat or in the center of the screen, sound and cooldown can be changed
+- Messages in the chat, in the center of the screen or as smooth blue text
+- Sound and cooldown can be changed
 - Messages in the language of the player
 
 ## Screenshots
@@ -80,7 +81,7 @@ The plugin creates `addons/amxmodx/configs/plugins/resetscore.cfg` on the first 
 | `rs_hide_chat` | `0` | Hide the `/rs` command from the chat |
 | `rs_access` | | Flags from `users.ini` that allow to reset the own score, for example `t`. With several flags any of them is enough. Empty for everyone |
 | `rs_sound` | `1` | Play a sound after a reset, `0` to turn it off |
-| `rs_message_place` | `0` | Where the player sees the messages: `0` in the chat, `1` in the center of the screen |
+| `rs_message_place` | `0` | Where the player sees the messages: `0` in the chat, `1` in the center of the screen, `2` as blue text that fades in and out |
 | `rs_tag` | `ResetScore` | Tag before the messages, up to 31 bytes. The brackets are added by the plugin. Empty for no tag |
 
 An existing config is never overwritten. To get cvars added by a newer version, delete the file or add them by hand.

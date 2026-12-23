@@ -22,15 +22,37 @@ new const PLUGIN_AUTHOR[] = "belomaxorka";
 
 new const SOUND_RESET[] = "buttons/blip1.wav";
 
+enum
+{
+	Place_Chat,
+	Place_Center,
+	Place_Hud
+};
+
+// A director message cannot be removed or replaced, so these two never share a line
+enum
+{
+	Line_Success,
+	Line_Refusal,
+	Line_Count
+};
+
+new const HUD_COLOR[] = { 80, 180, 255 };
+new const Float:HUD_Y[Line_Count] = { 0.28, 0.32 };
+const Float:HUD_FADE_IN = 0.4;
+const Float:HUD_HOLD = 2.0;
+const Float:HUD_FADE_OUT = 0.6;
+
 new g_iMsgScoreInfo;
 new g_iForwardPre;
 new g_iForwardPost;
 new Float:g_flNextReset[MAX_PLAYERS + 1];
+new Float:g_flHudEnd[MAX_PLAYERS + 1][Line_Count];
 
 new Float:g_flCooldown;
 new bool:g_bHideChat;
 new bool:g_bSound;
-new bool:g_bCenter;
+new g_iPlace;
 new g_szAccess[32];
 
 public plugin_natives()
@@ -56,7 +78,7 @@ public plugin_init()
 	bind_pcvar_num(create_cvar("rs_hide_chat", "0", _, "Hide the /rs command from the chat", true, 0.0, true, 1.0), g_bHideChat);
 	bind_pcvar_string(create_cvar("rs_access", "", _, "Flags from users.ini that allow to reset the own score, any of them is enough. Empty for everyone"), g_szAccess, charsmax(g_szAccess));
 	bind_pcvar_num(create_cvar("rs_sound", "1", _, "Play a sound after a reset", true, 0.0, true, 1.0), g_bSound);
-	bind_pcvar_num(create_cvar("rs_message_place", "0", _, "Where the player sees the messages: 0 - chat, 1 - center of the screen", true, 0.0, true, 1.0), g_bCenter);
+	bind_pcvar_num(create_cvar("rs_message_place", "0", _, "Where the player sees the messages: 0 - chat, 1 - center of the screen, 2 - smooth blue text on the screen", true, 0.0, true, 2.0), g_iPlace);
 	AutoExecConfig(true, "resetscore");
 
 	g_iMsgScoreInfo = get_user_msgid("ScoreInfo");
@@ -68,6 +90,7 @@ public client_putinserver(id)
 {
 	// The slot may have belonged to another player
 	g_flNextReset[id] = 0.0;
+	arrayset(g_flHudEnd[id], 0.0, Line_Count);
 }
 
 // The game does not know these commands: without PLUGIN_HANDLED it answers "Unknown command"
@@ -180,7 +203,7 @@ ResetOwnScore(const id)
 
 	g_flNextReset[id] = get_gametime() + g_flCooldown;
 
-	PrintMessage(id, "RS_SUCCESS");
+	PrintMessage(id, "RS_SUCCESS", .iLine = Line_Success);
 
 	if (g_bSound)
 	{
@@ -214,16 +237,30 @@ bool:ResetScore(const id, const iAdmin)
 	return true;
 }
 
-PrintMessage(const id, const szKey[], const iSeconds = 0)
+PrintMessage(const id, const szKey[], const iSeconds = 0, const iLine = Line_Refusal)
 {
-	if (g_bCenter)
+	switch (g_iPlace)
 	{
-		client_print(id, print_center, "%L", id, szKey, iSeconds);
+		case Place_Chat: s32_print(id, "%l", szKey, iSeconds);
+		case Place_Center: client_print(id, print_center, "%L", id, szKey, iSeconds);
+		case Place_Hud: ShowHudMessage(id, szKey, iSeconds, iLine);
 	}
-	else
+}
+
+ShowHudMessage(const id, const szKey[], const iSeconds, const iLine)
+{
+	new Float:flTime = get_gametime();
+
+	// The previous message is still there, a new one would be drawn over it
+	if (flTime < g_flHudEnd[id][iLine])
 	{
-		s32_print(id, "%l", szKey, iSeconds);
+		return;
 	}
+
+	g_flHudEnd[id][iLine] = flTime + HUD_FADE_IN + HUD_HOLD + HUD_FADE_OUT;
+
+	set_dhudmessage(HUD_COLOR[0], HUD_COLOR[1], HUD_COLOR[2], -1.0, HUD_Y[iLine], 0, 0.0, HUD_HOLD, HUD_FADE_IN, HUD_FADE_OUT);
+	show_dhudmessage(id, "%L", id, szKey, iSeconds);
 }
 
 bool:HasAccess(const id)

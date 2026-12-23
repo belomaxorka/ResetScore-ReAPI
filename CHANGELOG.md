@@ -14,7 +14,7 @@ Versions follow [semantic versioning](https://semver.org).
 - `amx_resetscore <name or #userid>`: admins reset the score of another player.
 - `rs_access`: only players with one of these flags may reset their score. Everyone may by default.
 - `rs_sound`: turns the sound off.
-- `rs_message_place`: shows the messages in the center of the screen and not in the chat.
+- `rs_message_place`: shows the messages in the center of the screen or as smooth blue text and not in the chat.
 - For developers: other plugins can reset the score, cancel a reset and learn about it, see `resetscore.inc`.
 - A line with a link to the project in the console of the players, once in 5 minutes. To turn it off, set `console_ad = 0` in `configs/slot32.ini`.
 
