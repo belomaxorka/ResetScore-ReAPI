@@ -12,7 +12,9 @@ AMX Mod X plugin for Counter-Strike 1.6 that lets players reset their own score 
 
 - Resets frags and deaths and updates the scoreboard for everyone at once
 - Works from the console, the chat and the team chat
-- Configurable cooldown between resets and message tag
+- Admins can reset the score of another player
+- Resetting the own score can be limited to players with certain flags
+- Messages in the chat or in the center of the screen, sound and cooldown can be changed
 - Messages in the language of the player
 
 ## Screenshots
@@ -57,6 +59,16 @@ To try changes that are not released yet, take the [development build](https://g
 | --- | --- |
 | `/rs` | Chat and team chat |
 | `rs`, `resetscore` | Console |
+| `amx_resetscore <name or #userid>` | Console of an admin or of the server |
+
+`amx_resetscore` works like the other commands of AMX Mod X:
+
+- it needs the flag `e`, which can be changed in `configs/cmdaccess.ini`;
+- admins with immunity are protected;
+- `amx_show_activity` decides whether the players see who did it;
+- every use is written to the log.
+
+It does not depend on `rs_access` and `rs_cooldown`.
 
 ## Configuration
 
@@ -66,6 +78,9 @@ The plugin creates `addons/amxmodx/configs/plugins/resetscore.cfg` on the first 
 | --- | --- | --- |
 | `rs_cooldown` | `3.0` | Delay in seconds between two resets by the same player, `0` to disable |
 | `rs_hide_chat` | `0` | Hide the `/rs` command from the chat |
+| `rs_access` | | Flags from `users.ini` that allow to reset the own score, for example `t`. With several flags any of them is enough. Empty for everyone |
+| `rs_sound` | `1` | Play a sound after a reset, `0` to turn it off |
+| `rs_message_place` | `0` | Where the player sees the messages: `0` in the chat, `1` in the center of the screen |
 | `rs_tag` | `ResetScore` | Tag before the messages, up to 31 bytes. The brackets are added by the plugin. Empty for no tag |
 
 An existing config is never overwritten. To get cvars added by a newer version, delete the file or add them by hand.
