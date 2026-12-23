@@ -5,7 +5,7 @@
 
 new const PLUGIN_NAME[] = "[ReAPI] Reset Score";
 new const PLUGIN_VERSION[] = "1.1.0";
-new const PLUGIN_AUTHOR[] = "Community";
+new const PLUGIN_AUTHOR[] = "belomaxorka";
 
 new const SOUND_RESET[] = "buttons/blip1.wav";
 
