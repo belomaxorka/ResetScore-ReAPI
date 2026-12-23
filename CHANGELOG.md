@@ -2,6 +2,16 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+### Added
+
+- A line with a link to the project in the console of the players, once in 5 minutes. To turn it off, set `console_ad = 0` in `configs/slot32.ini`.
+
+### Changed
+
+- The plugin is called `ResetScore` in the list of plugins, without `[ReAPI]`.
+
 ## 1.1.0 - 2026-12-23
 
 ### Upgrading
