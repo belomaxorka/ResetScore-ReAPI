@@ -1,8 +1,11 @@
 # Tool versions, as "url sha256"
-case "${AMXX:=1.9}" in
-	1.9) AMXX_PKG="https://www.amxmodx.org/amxxdrop/1.9/amxmodx-1.9.0-git5294-base-linux.tar.gz b9467a63aa92fc22330c06817d9059c4462abc3ecb50d39538dda21c8f27bd58" ;;
-	1.10) AMXX_PKG="https://www.amxmodx.org/amxxdrop/1.10/amxmodx-1.10.0-git5491-base-linux.tar.gz 7f99cd07651eeaed15280ea99948b06798157ea96a4be3698919666f59a6c392" ;;
-	*) echo "Unknown AMX Mod X version: $AMXX" >&2; exit 1 ;;
+AMXX_DROP=https://www.amxmodx.org/amxxdrop
+case "${PLATFORM:=linux} ${AMXX:=1.9}" in
+	"linux 1.9") AMXX_PKG="$AMXX_DROP/1.9/amxmodx-1.9.0-git5294-base-linux.tar.gz b9467a63aa92fc22330c06817d9059c4462abc3ecb50d39538dda21c8f27bd58" ;;
+	"linux 1.10") AMXX_PKG="$AMXX_DROP/1.10/amxmodx-1.10.0-git5491-base-linux.tar.gz 7f99cd07651eeaed15280ea99948b06798157ea96a4be3698919666f59a6c392" ;;
+	"windows 1.9") AMXX_PKG="$AMXX_DROP/1.9/amxmodx-1.9.0-git5294-base-windows.zip HASH19" ;;
+	"windows 1.10") AMXX_PKG="$AMXX_DROP/1.10/amxmodx-1.10.0-git5491-base-windows.zip 31187b0cfd06ef8b6a39a68fd3bfb0212d4806003d378e315ec41b3ebfe43947" ;;
+	*) echo "Unknown platform or AMX Mod X version: $PLATFORM $AMXX" >&2; exit 1 ;;
 esac
 
 GH=https://github.com/rehlds
