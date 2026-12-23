@@ -49,6 +49,8 @@ The message has the color of the player's team:
 
 When updating, replace both `resetscore.amxx` and `data/lang/resetscore.txt`, and read the [changelog](CHANGELOG.md).
 
+To try changes that are not released yet, take the [development build](https://github.com/slot32-amxx/resetscore/releases/tag/dev). It is for testing, not for a normal server.
+
 ## Commands
 
 | Command | Where |

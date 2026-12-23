@@ -1,0 +1,52 @@
+name: Development build
+
+# Every successful build of main replaces the files of one pre-release with the tag "dev".
+# Pre-releases are never shown as the latest version, so nobody gets them by accident
+on:
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dev
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          archive=$(basename dist/*.zip)
+          file=dist/${archive%%-*}-dev.zip
+          mv "dist/$archive" "$file"
+          notes="Built from [the latest code](https://github.com/$GH_REPO/commit/$SHA). It is for testing: it may be broken, and new settings may still change. For a normal server take the [latest release](https://github.com/$GH_REPO/releases/latest)."
+
+          gh api -X PATCH "repos/$GH_REPO/git/refs/tags/dev" -f sha="$SHA" -F force=true --silent ||
+            gh api -X POST "repos/$GH_REPO/git/refs" -f ref=refs/tags/dev -f sha="$SHA" --silent
+          if gh release view dev > /dev/null 2>&1; then
+            gh release edit dev --prerelease --notes "$notes"
+            gh release upload dev "$file" --clobber
+          else
+            gh release create dev "$file" --verify-tag --prerelease --title "Development build" --notes "$notes"
+          fi
