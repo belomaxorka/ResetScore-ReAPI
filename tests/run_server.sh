@@ -25,7 +25,9 @@ printf 'fakemeta\nreapi\n' > "$amxx/configs/modules.ini"
 
 options=(-game cstrike -insecure -nomaster +ip 127.0.0.1 +sv_lan 1 +maxplayers 16 +map de_dust2)
 if [ "$PLATFORM" = windows ]; then
-	(cd "$run" && python ../../tests/run_windows.py 60 ../server.log '.\hlds.exe' -console "${options[@]}")
+	(cd "$run" && python ../../tests/run_windows.py 60 ../server.log '.\hlds.exe' -console -condebug "${options[@]}")
+	# The console window writes its text here, not to the output
+	cat "$run/qconsole.log" "$game/qconsole.log" >> build/server.log 2> /dev/null || true
 else
 	chmod +x "$run/hlds_linux"
 	# The server looks for the Steam client library in the home directory

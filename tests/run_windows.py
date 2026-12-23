@@ -9,4 +9,7 @@ process = subprocess.Popen(line, startupinfo=hidden, creationflags=subprocess.CR
 try:
     process.wait(int(seconds))
 except subprocess.TimeoutExpired:
+    # A server that hangs often shows a window with an error that nobody can see here
+    windows = subprocess.run(["tasklist", "/v", "/fo", "list", "/fi", "imagename eq hlds.exe"], capture_output=True, text=True, errors="replace")
+    print("The server did not stop in time.", windows.stdout)
     subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"], capture_output=True)
