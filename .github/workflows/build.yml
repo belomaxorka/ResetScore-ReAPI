@@ -42,6 +42,11 @@ jobs:
       - name: Download tools
         run: bash ci/fetch.sh
 
+      # The version in the game shows that this is not a release: 1.2.0+a1b2c3d
+      - name: Mark the development build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: sed -i -E "s/^(new const PLUGIN_VERSION\[\] = \"[^\"+]+)\";/\1+${GITHUB_SHA::7}\";/" addons/amxmodx/scripting/*.sma
+
       - name: Compile
         run: bash ci/build.sh
 
