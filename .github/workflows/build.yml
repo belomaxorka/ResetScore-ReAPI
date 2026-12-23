@@ -69,3 +69,47 @@ jobs:
           name: dist
           path: dist/
           if-no-files-found: error
+
+  # Releases are built with 1.9. This runs the same file on the newer version
+  release-file:
+    name: Release file on AMX Mod X 1.10
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      AMXX: '1.10'
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install 32-bit libraries
+        timeout-minutes: 5
+        run: |
+          echo 'Acquire { Retries "3"; http::Timeout "20"; https::Timeout "20"; };' | sudo tee /etc/apt/apt.conf.d/99timeout
+          sudo dpkg --add-architecture i386
+          sudo apt-get update -q
+          sudo apt-get install -qy lib32gcc-s1 lib32stdc++6 zlib1g:i386
+
+      - name: Download tools
+        run: bash ci/fetch.sh
+
+      - name: Compile the tests
+        run: bash ci/build.sh
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+
+      - name: Take the plugin from the release files
+        run: cp dist/*.amxx build/plugins/
+
+      - uses: actions/cache@v6
+        with:
+          path: .server
+          key: hlds-steam_legacy-1
+
+      - name: Install server
+        run: bash ci/install_server.sh
+
+      - name: Test on a server
+        run: bash tests/run_server.sh
