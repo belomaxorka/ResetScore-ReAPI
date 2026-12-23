@@ -4,7 +4,11 @@
 
 ## How it was tested
 
-<!-- Tests on the server with bots, checks in the game -->
+<!-- New or changed bot tests. If players see or hear the change, check it in the game on both versions -->
+
+| | AMX Mod X 1.9 | AMX Mod X 1.10 |
+| --- | --- | --- |
+| In the game | | |
 
 ## Not tested
 

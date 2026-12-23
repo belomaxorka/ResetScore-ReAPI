@@ -70,6 +70,17 @@ The plugin creates `addons/amxmodx/configs/plugins/resetscore.cfg` on the first 
 
 An existing config is never overwritten. To get cvars added by a newer version, delete the file or add them by hand.
 
+## Shared settings
+
+All Slot32 plugins on the server share the file `addons/amxmodx/configs/slot32.ini`:
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `console_ad` | `1` | A line with a link to the project in the console of the players, `0` to turn it off |
+| `console_ad_interval` | `5` | Minutes between these lines |
+
+Important events are written to the usual log of AMX Mod X. To see more details while looking for a mistake, add the word `debug` after `resetscore.amxx` in `plugins.ini`.
+
 ## Translations
 
 All messages are in `addons/amxmodx/data/lang/resetscore.txt`. Corrections and new languages are welcome.

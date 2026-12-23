@@ -1,12 +1,20 @@
+// ResetScore: players reset their own score
+// https://slot32-amxx.github.io/resetscore/
+//
 // Copyright (c) 2024 Roman Kelesidis (belomaxorka)
-// Released under the MIT License: https://github.com/slot32-amxx/resetscore/blob/main/LICENSE
+// MIT License: https://github.com/slot32-amxx/resetscore/blob/main/LICENSE
 
 #include <amxmodx>
 #include <reapi>
+#include <slot32>
 
 #pragma semicolon 1
 
-new const PLUGIN_NAME[] = "[ReAPI] Reset Score";
+#if S32_VERSION < 10000
+	#error This plugin needs slot32.inc 1.0.0 or newer
+#endif
+
+new const PLUGIN_NAME[] = "ResetScore";
 new const PLUGIN_VERSION[] = "1.1.0";
 new const PLUGIN_AUTHOR[] = "belomaxorka";
 
@@ -17,7 +25,6 @@ new Float:g_flNextReset[MAX_PLAYERS + 1];
 
 new Float:g_flCooldown;
 new bool:g_bHideChat;
-new g_szTag[32];
 
 public plugin_init()
 {
@@ -29,9 +36,9 @@ public plugin_init()
 	register_clcmd("say /rs", "CmdChat");
 	register_clcmd("say_team /rs", "CmdChat");
 
+	s32_init("rs_tag", "ResetScore");
 	bind_pcvar_float(create_cvar("rs_cooldown", "3.0", _, "Delay in seconds between two resets by the same player, 0 to disable", true, 0.0), g_flCooldown);
 	bind_pcvar_num(create_cvar("rs_hide_chat", "0", _, "Hide the /rs command from the chat", true, 0.0, true, 1.0), g_bHideChat);
-	bind_pcvar_string(create_cvar("rs_tag", "ResetScore", _, "Tag before the messages, without the brackets, empty for no tag"), g_szTag, charsmax(g_szTag));
 	AutoExecConfig(true, "resetscore");
 
 	g_iMsgScoreInfo = get_user_msgid("ScoreInfo");
@@ -69,13 +76,13 @@ ResetScore(const id)
 
 	if (flTimeLeft > 0.0)
 	{
-		Print(id, "%l", "RS_COOLDOWN", floatround(flTimeLeft, floatround_ceil));
+		s32_print(id, "%l", "RS_COOLDOWN", floatround(flTimeLeft, floatround_ceil));
 		return;
 	}
 
 	if (!HasScore(id))
 	{
-		Print(id, "%l", "RS_NOTHING");
+		s32_print(id, "%l", "RS_NOTHING");
 		return;
 	}
 
@@ -85,25 +92,8 @@ ResetScore(const id)
 
 	g_flNextReset[id] = get_gametime() + g_flCooldown;
 
-	Print(id, "%l", "RS_SUCCESS");
+	s32_print(id, "%l", "RS_SUCCESS");
 	client_cmd(id, "spk %s", SOUND_RESET);
-}
-
-// [Tag] message: default color brackets, green tag, message in the color of the player's team
-Print(const id, const szFormat[], any:...)
-{
-	new szMessage[192];
-	SetGlobalTransTarget(id);
-	vformat(szMessage, charsmax(szMessage), szFormat, 3);
-
-	if (g_szTag[0])
-	{
-		client_print_color(id, print_team_default, "^1[^4%s^1] ^3%s", g_szTag, szMessage);
-	}
-	else
-	{
-		client_print_color(id, print_team_default, "^3%s", szMessage);
-	}
 }
 
 bool:HasScore(const id)
