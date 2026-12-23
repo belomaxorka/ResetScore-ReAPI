@@ -151,8 +151,8 @@ public TestAfterRestart()
 	}
 	else
 	{
-		write_file(RESULTS, "DONE");
-		server_cmd("quit");
+		// Goes on in resetscore_api.sma
+		server_cmd("changelevel de_aztec");
 	}
 }
 

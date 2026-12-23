@@ -70,16 +70,38 @@ The plugin creates `addons/amxmodx/configs/plugins/resetscore.cfg` on the first 
 
 An existing config is never overwritten. To get cvars added by a newer version, delete the file or add them by hand.
 
+Important events are written to the usual log of AMX Mod X. To see more details while looking for a mistake, add the word `debug` after `resetscore.amxx` in `plugins.ini`.
+
 ## Shared settings
 
-All Slot32 plugins on the server share the file `addons/amxmodx/configs/slot32.ini`:
+What all Slot32 plugins on the server have in common is set up once, in `addons/amxmodx/configs/slot32.ini`. The settings are [described on the website](https://slot32-amxx.github.io/settings/).
 
-| Setting | Default | Description |
-| --- | --- | --- |
-| `console_ad` | `1` | A line with a link to the project in the console of the players, `0` to turn it off |
-| `console_ad_interval` | `5` | Minutes between these lines |
+One of them is a line with a link to the project in the console of the players, `console_ad = 0` turns it off.
 
-Important events are written to the usual log of AMX Mod X. To see more details while looking for a mistake, add the word `debug` after `resetscore.amxx` in `plugins.ini`.
+## For developers
+
+Other plugins can reset the score, cancel a reset or learn about it. Everything is described in [resetscore.inc](addons/amxmodx/scripting/include/resetscore.inc), which is also in the archive.
+
+| Function | Description |
+| --- | --- |
+| `rs_reset_pre` | Called before a reset, `PLUGIN_HANDLED` cancels it |
+| `rs_reset_post` | Called after a reset, gets the old frags and deaths |
+| `rs_reset_player` | Resets the score of a player |
+
+For example, players with less than 10 deaths may not reset the score:
+
+```pawn
+#include <amxmodx>
+#include <reapi>
+#include <resetscore>
+
+public rs_reset_pre(const id, const iAdmin)
+{
+	return !iAdmin && get_member(id, m_iDeaths) < 10 ? PLUGIN_HANDLED : PLUGIN_CONTINUE;
+}
+```
+
+[api_example.sma](tests/api_example.sma) shows a plugin that works with ResetScore and without it.
 
 ## Translations
 
