@@ -8,7 +8,11 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 
 version = subprocess.run(["bash", "ci/version.sh"], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
-(source,) = (ROOT / "addons/amxmodx/scripting").glob("*.sma")
+sources = list((ROOT / "addons/amxmodx/scripting").glob("*.sma"))
+if not sources:
+    print("Nothing to describe: this is not a plugin")
+    raise SystemExit
+(source,) = sources
 name = source.stem
 
 files = []
