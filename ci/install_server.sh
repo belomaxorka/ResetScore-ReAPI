@@ -14,7 +14,7 @@ installed && { echo "Already installed"; exit 0; }
 tools=$(mktemp -d)
 curl -fsSL --retry 3 --max-time 120 -o "$tools/$archive" "$steam/$archive"
 case "$archive" in
-	*.zip) unzip -q "$tools/$archive" -d "$tools"; target=$(cygpath -w "$PWD/.server") ;;
+	*.zip) python -m zipfile -e "$tools/$archive" "$tools"; target=$(cygpath -w "$PWD/.server") ;;
 	*) tar xzf "$tools/$archive" -C "$tools"; target=$PWD/.server ;;
 esac
 
