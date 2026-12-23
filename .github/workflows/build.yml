@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request cancels its outdated build
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
     name: AMX Mod X ${{ matrix.amxx }}
@@ -27,7 +32,9 @@ jobs:
         run: python3 tests/check_lang.py
 
       - name: Install 32-bit libraries
+        timeout-minutes: 5
         run: |
+          echo 'Acquire { Retries "3"; http::Timeout "20"; https::Timeout "20"; };' | sudo tee /etc/apt/apt.conf.d/99timeout
           sudo dpkg --add-architecture i386
           sudo apt-get update -q
           sudo apt-get install -qy lib32gcc-s1 lib32stdc++6 zlib1g:i386
