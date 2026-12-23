@@ -1,10 +1,12 @@
-"""Checks the language files: same keys and format specifiers everywhere, nothing too long for the chat."""
+"""Checks the language files: the standard languages, same keys and format specifiers, nothing too long for the chat."""
 import re
 import sys
 from pathlib import Path
 
+# The languages AMX Mod X ships with, in its order
+LANGUAGES = "en de sr tr fr sv da pl nl es bp cz fi bg ro hu lt sk mk hr bs ru cn al pt".split()
 CHAT_LIMIT = 187
-TAG_LENGTH = 38  # longest tag in g_szTag, brackets, four color codes and a space
+TAG_LENGTH = 38  # longest tag, brackets, four color codes and a space
 MAX_NUMBER = len("-2147483648")
 ROOT = Path(__file__).resolve().parent.parent / "addons/amxmodx"
 SPECIFIER = re.compile(r"%(?:%|[-+0-9.]*[a-zA-Z])")
@@ -41,6 +43,8 @@ def check(path):
     if not english:
         errors.append(f"{path.name}: no [en] section")
         return
+    if list(languages) != LANGUAGES:
+        errors.append(f"{path.name}: expected exactly these languages in this order: {' '.join(LANGUAGES)}")
     source = "".join(f.read_text("utf-8") for f in (ROOT / "scripting").glob("*.sma"))
     used = set(re.findall(r'"([A-Z]{2,}_[A-Z0-9_]+)"', source))
     if used != set(english):

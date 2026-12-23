@@ -1,6 +1,6 @@
-# ResetScore-ReAPI
+# ResetScore
 
-[![Build](https://github.com/belomaxorka/ResetScore-ReAPI/actions/workflows/build.yml/badge.svg)](https://github.com/belomaxorka/ResetScore-ReAPI/actions/workflows/build.yml)
+[![Build](https://github.com/slot32-amxx/resetscore/actions/workflows/build.yml/badge.svg)](https://github.com/slot32-amxx/resetscore/actions/workflows/build.yml)
 
 AMX Mod X plugin for Counter-Strike 1.6 that lets players reset their own score (frags and deaths) without reconnecting. Built on ReAPI.
 
@@ -33,7 +33,7 @@ The message has the color of the player's team:
 
 ## Installation
 
-1. Download `resetscore-<version>.zip` from the [releases page](https://github.com/belomaxorka/ResetScore-ReAPI/releases).
+1. Download `resetscore-<version>.zip` from the [releases page](https://github.com/slot32-amxx/resetscore/releases).
 2. Extract it into the `cstrike` directory of the server.
 3. Add this line to `addons/amxmodx/configs/plugins.ini`:
 
@@ -43,7 +43,7 @@ The message has the color of the player's team:
 
 4. Change the map or restart the server.
 
-When updating, replace both `resetscore.amxx` and `data/lang/resetscore.txt`.
+When updating, replace both `resetscore.amxx` and `data/lang/resetscore.txt`, and read the [changelog](CHANGELOG.md).
 
 ## Commands
 
@@ -70,7 +70,7 @@ All messages are in `addons/amxmodx/data/lang/resetscore.txt`. Corrections from 
 
 ## Building
 
-Compile `addons/amxmodx/scripting/resetscore.sma` with `amxxpc`, with the ReAPI include files in the include path. Builds, tests and releases are automated, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Builds, tests and releases are automated, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
