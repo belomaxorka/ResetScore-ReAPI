@@ -12,7 +12,11 @@ for attempt in 1 2 3 4 5 6; do
 	echo "Attempt $attempt"
 	timeout 300 "$steamcmd/steamcmd.sh" +force_install_dir "$PWD/.server" +login anonymous \
 		+app_set_config 90 mod cstrike +app_update 90 -beta steam_legacy validate +quit | tail -n 5 || true
-	[ -f .server/cstrike/maps/de_dust2.bsp ] && [ -f .server/libsteam_api.so ] && exit 0
+	if [ -f .server/cstrike/maps/de_dust2.bsp ] && [ -f .server/libsteam_api.so ]; then
+		# The server does not start without the Steam client library
+		cp "$steamcmd/linux32/steamclient.so" .server/steamclient.so
+		exit 0
+	fi
 done
 echo "Failed to install the server" >&2
 exit 1

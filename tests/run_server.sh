@@ -20,7 +20,11 @@ printf 'fakemeta\nreapi\n' > "$amxx/configs/modules.ini"
 (cd build && ls plugins/*.amxx tests/*.amxx) | xargs -n 1 basename | sed 's/$/ debug/' > "$amxx/configs/plugins.ini"
 chmod +x "$run/hlds_linux"
 
-(cd "$run" && LD_LIBRARY_PATH=. timeout 60 ./hlds_linux -game cstrike -insecure -nomaster +ip 127.0.0.1 +sv_lan 1 +maxplayers 16 +map de_dust2) \
+# The server looks for the Steam client library in the home directory
+mkdir -p build/home/.steam/sdk32
+cp .server/steamclient.so build/home/.steam/sdk32/
+
+(cd "$run" && HOME=$run/../home LD_LIBRARY_PATH=. timeout 60 ./hlds_linux -game cstrike -insecure -nomaster +ip 127.0.0.1 +sv_lan 1 +maxplayers 16 +map de_dust2) \
 	> build/server.log 2>&1 < /dev/null || true
 
 failed=0
