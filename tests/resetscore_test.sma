@@ -10,10 +10,21 @@ new const CONFIG[] = "addons/amxmodx/configs/plugins/resetscore.cfg";
 
 new g_iBroadcasts, g_iTeamSent, g_iUnknown, g_iChat;
 new g_iT, g_iCT;
+new bool:g_bActive;
 
 public plugin_init()
 {
 	register_plugin("Reset Score Test", "1.0.0", "belomaxorka");
+
+	new szMap[32];
+	get_mapname(szMap, charsmax(szMap));
+	g_bActive = bool:equal(szMap, "de_dust2");
+
+	if (!g_bActive)
+	{
+		return;
+	}
+
 	delete_file(RESULTS);
 
 	RegisterMessage(get_user_msgid("ScoreInfo"), "OnScoreInfo");
@@ -23,7 +34,10 @@ public plugin_init()
 
 public OnConfigsExecuted()
 {
-	set_task(2.0, "TestCommands");
+	if (g_bActive)
+	{
+		set_task(2.0, "TestCommands");
+	}
 }
 
 public OnScoreInfo(const iMsg, const iDest, const iEntity)
@@ -116,8 +130,9 @@ public TestNewPlayer()
 public TestCooldownEnd()
 {
 	TestReset(g_iT, 6, 6, "rs", "", "reset works after the cooldown");
-	Write("DONE");
-	server_cmd("quit");
+
+	// Goes on in resetscore_modes.sma
+	server_cmd("changelevel de_dust");
 }
 
 TestReset(const id, const iFrags, const iDeaths, const szCommand[], const szArg[], const szName[])
