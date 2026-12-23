@@ -5,6 +5,7 @@
 // MIT License: https://github.com/slot32-amxx/resetscore/blob/main/LICENSE
 
 #include <amxmodx>
+#include <amxmisc>
 #include <reapi>
 #include <slot32>
 #include <resetscore>
@@ -28,6 +29,9 @@ new Float:g_flNextReset[MAX_PLAYERS + 1];
 
 new Float:g_flCooldown;
 new bool:g_bHideChat;
+new bool:g_bSound;
+new bool:g_bCenter;
+new g_szAccess[32];
 
 public plugin_natives()
 {
@@ -38,16 +42,21 @@ public plugin_natives()
 public plugin_init()
 {
 	register_plugin(PLUGIN_NAME, PLUGIN_VERSION, PLUGIN_AUTHOR);
+	register_dictionary("common.txt");
 	register_dictionary("resetscore.txt");
 
 	register_clcmd("resetscore", "CmdConsole");
 	register_clcmd("rs", "CmdConsole");
 	register_clcmd("say /rs", "CmdChat");
 	register_clcmd("say_team /rs", "CmdChat");
+	register_concmd("amx_resetscore", "CmdAdmin", ADMIN_SLAY, "<name or #userid> - resets the score of a player");
 
 	s32_init("rs_tag", "ResetScore");
 	bind_pcvar_float(create_cvar("rs_cooldown", "3.0", _, "Delay in seconds between two resets by the same player, 0 to disable", true, 0.0), g_flCooldown);
 	bind_pcvar_num(create_cvar("rs_hide_chat", "0", _, "Hide the /rs command from the chat", true, 0.0, true, 1.0), g_bHideChat);
+	bind_pcvar_string(create_cvar("rs_access", "", _, "Flags from users.ini that allow to reset the own score, any of them is enough. Empty for everyone"), g_szAccess, charsmax(g_szAccess));
+	bind_pcvar_num(create_cvar("rs_sound", "1", _, "Play a sound after a reset", true, 0.0, true, 1.0), g_bSound);
+	bind_pcvar_num(create_cvar("rs_message_place", "0", _, "Where the player sees the messages: 0 - chat, 1 - center of the screen", true, 0.0, true, 1.0), g_bCenter);
 	AutoExecConfig(true, "resetscore");
 
 	g_iMsgScoreInfo = get_user_msgid("ScoreInfo");
@@ -76,6 +85,51 @@ public CmdChat(const id)
 	return g_bHideChat ? PLUGIN_HANDLED_MAIN : PLUGIN_CONTINUE;
 }
 
+public CmdAdmin(const id, const iLevel, const iCommand)
+{
+	if (!cmd_access(id, iLevel, iCommand, 2))
+	{
+		return PLUGIN_HANDLED;
+	}
+
+	new szTarget[MAX_NAME_LENGTH];
+	read_argv(1, szTarget, charsmax(szTarget));
+
+	new iTarget = cmd_target(id, szTarget, CMDTARGET_OBEY_IMMUNITY | CMDTARGET_ALLOW_SELF);
+
+	if (!iTarget)
+	{
+		return PLUGIN_HANDLED;
+	}
+
+	new szName[MAX_NAME_LENGTH];
+	get_user_name(iTarget, szName, charsmax(szName));
+
+	if (!HasScore(iTarget))
+	{
+		console_print(id, "%L", id, "RS_ADMIN_NOTHING", szName);
+		return PLUGIN_HANDLED;
+	}
+
+	new iFrags = floatround(Float:get_entvar(iTarget, var_frags));
+	new iDeaths = get_member(iTarget, m_iDeaths);
+
+	if (!ResetScore(iTarget, id))
+	{
+		console_print(id, "%L", id, "RS_ADMIN_CANCELLED", szName);
+		return PLUGIN_HANDLED;
+	}
+
+	new szAdmin[MAX_NAME_LENGTH];
+	get_user_name(id, szAdmin, charsmax(szAdmin));
+
+	log_amx("^"%N^" reset the score of ^"%N^" (frags %d, deaths %d)", id, iTarget, iFrags, iDeaths);
+	show_activity_key("RS_ADMIN_RESET_1", "RS_ADMIN_RESET_2", szAdmin, szName);
+	console_print(id, "%L", id, "RS_ADMIN_DONE", szName);
+
+	return PLUGIN_HANDLED;
+}
+
 public bool:NativeResetPlayer(const iPlugin, const iParams)
 {
 	enum { ArgPlayer = 1, ArgAdmin };
@@ -98,17 +152,23 @@ ResetOwnScore(const id)
 		return;
 	}
 
+	if (!HasAccess(id))
+	{
+		PrintMessage(id, "NO_ACC_COM");
+		return;
+	}
+
 	new Float:flTimeLeft = g_flNextReset[id] - get_gametime();
 
 	if (flTimeLeft > 0.0)
 	{
-		s32_print(id, "%l", "RS_COOLDOWN", floatround(flTimeLeft, floatround_ceil));
+		PrintMessage(id, "RS_COOLDOWN", floatround(flTimeLeft, floatround_ceil));
 		return;
 	}
 
 	if (!HasScore(id))
 	{
-		s32_print(id, "%l", "RS_NOTHING");
+		PrintMessage(id, "RS_NOTHING");
 		return;
 	}
 
@@ -120,8 +180,12 @@ ResetOwnScore(const id)
 
 	g_flNextReset[id] = get_gametime() + g_flCooldown;
 
-	s32_print(id, "%l", "RS_SUCCESS");
-	client_cmd(id, "spk %s", SOUND_RESET);
+	PrintMessage(id, "RS_SUCCESS");
+
+	if (g_bSound)
+	{
+		client_cmd(id, "spk %s", SOUND_RESET);
+	}
 }
 
 bool:ResetScore(const id, const iAdmin)
@@ -148,6 +212,29 @@ bool:ResetScore(const id, const iAdmin)
 
 	ExecuteForward(g_iForwardPost, iResult, id, iAdmin, iFrags, iDeaths);
 	return true;
+}
+
+PrintMessage(const id, const szKey[], const iSeconds = 0)
+{
+	if (g_bCenter)
+	{
+		client_print(id, print_center, "%L", id, szKey, iSeconds);
+	}
+	else
+	{
+		s32_print(id, "%l", szKey, iSeconds);
+	}
+}
+
+bool:HasAccess(const id)
+{
+	// read_flags() would take "0" for a real flag
+	if (!g_szAccess[0] || g_szAccess[0] == '0')
+	{
+		return true;
+	}
+
+	return (get_user_flags(id) & read_flags(g_szAccess)) != 0;
 }
 
 bool:HasScore(const id)

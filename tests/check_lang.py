@@ -5,6 +5,8 @@ from pathlib import Path
 
 # The languages AMX Mod X ships with. Others are welcome too
 LANGUAGES = "en de sr tr fr sv da pl nl es bp cz fi bg ro hu lt sk mk hr bs ru cn al pt".split()
+# Texts of common.txt, a dictionary of AMX Mod X itself. A plugin that registers it needs no translations of them
+COMMON = {"NO_ACC_COM", "MORE_CL_MATCHT", "CL_NOT_FOUND", "CLIENT_IMM", "CANT_PERF_DEAD", "CANT_PERF_BOT"}
 CHAT_LIMIT = 187
 TAG_LENGTH = 38  # longest tag, brackets, four color codes and a space
 MAX_NUMBER = len("-2147483648")
@@ -45,6 +47,8 @@ def check(path):
         return
     source = "".join(f.read_text("utf-8") for f in (ROOT / "scripting").glob("*.sma"))
     used = set(re.findall(r'"([A-Z]{2,}_[A-Z0-9_]+)"', source))
+    if 'register_dictionary("common.txt")' in source:
+        used -= COMMON
     if used != set(english):
         errors.append(f"{path.name}: keys used in the code and present in [en] differ: {sorted(used ^ set(english))}")
     for code, texts in languages.items():

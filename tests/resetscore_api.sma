@@ -1,4 +1,4 @@
-// Checks the API for other plugins. Starts after resetscore_modes.sma and stops the server
+// Checks the API for other plugins. Starts after resetscore_modes.sma
 #include <amxmodx>
 #include <fakemeta>
 #include <reapi>
@@ -70,8 +70,8 @@ public RunTests()
 	server_exec();
 	Check(IsScore(id, 0, 0) && g_iFrags == 4, "optional dependency works");
 
-	Write("DONE");
-	server_cmd("quit");
+	// Goes on in resetscore_admin.sma
+	server_cmd("changelevel de_inferno");
 }
 
 CreateBot(const szName[])
