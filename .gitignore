@@ -1,1 +1,5 @@
 .idea
+/.deps/
+/.server/
+/build/
+/dist/
