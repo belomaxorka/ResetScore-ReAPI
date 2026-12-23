@@ -11,6 +11,16 @@ AMX Mod X plugin for Counter-Strike 1.6 that lets players reset their own score 
 - Configurable cooldown between resets and message tag
 - Messages in 25 languages, every language AMX Mod X ships with
 
+## Screenshots
+
+| Before `/rs` | After `/rs` |
+| --- | --- |
+| ![Scoreboard before the reset](.github/images/before.png) | ![Scoreboard after the reset](.github/images/after.png) |
+
+Messages in English and Russian:
+
+![Plugin messages in the chat](.github/images/chat.png)
+
 ## Requirements
 
 - [ReHLDS](https://github.com/rehlds/ReHLDS)
