@@ -4,13 +4,18 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source ci/versions.sh
 
+# Git Bash on the Windows runners has no unzip
+extract_zip() { # archive, directory
+	if command -v unzip > /dev/null; then unzip -q "$1" -d "$2"; else python -m zipfile -e "$1" "$2"; fi
+}
+
 fetch() { # name url sha256
 	local file=".deps/$1.pkg"
 	curl -fsSL --retry 3 --max-time 120 -o "$file" "$2"
-	echo "$3  $file" | sha256sum -c -
+	echo "$3  $file" | sha256sum -c - || { sha256sum "$file"; exit 1; }
 	mkdir -p ".deps/$1"
 	case "$2" in
-		*.zip) unzip -q "$file" -d ".deps/$1" ;;
+		*.zip) extract_zip "$file" ".deps/$1" ;;
 		*) tar xzf "$file" -C ".deps/$1" ;;
 	esac
 }
