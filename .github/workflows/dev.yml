@@ -37,6 +37,12 @@ jobs:
           GH_REPO: ${{ github.repository }}
           SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
+          # GitHub does not let a workflow put a tag on an older commit if the workflows have changed since then
+          if [ "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" != "$SHA" ]; then
+            echo "main has a newer commit, its build comes next"
+            exit 0
+          fi
+
           archive=$(basename dist/*.zip)
           file=dist/${archive%%-*}-dev.zip
           mv "dist/$archive" "$file"

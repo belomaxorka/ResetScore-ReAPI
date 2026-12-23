@@ -2,7 +2,9 @@
 # Downloads the tools into .deps/ and checks them against the known checksums
 set -euo pipefail
 cd "$(dirname "$0")/.."
+EXTRA_PACKAGES=()
 source ci/versions.sh
+[ ! -f ci/plugin.sh ] || source ci/plugin.sh
 
 # Git Bash on the Windows runners has no unzip
 extract_zip() { # archive, directory
@@ -26,3 +28,6 @@ fetch reapi $REAPI_PKG
 fetch rehlds $REHLDS_PKG
 fetch regamedll $REGAMEDLL_PKG
 fetch metamod $METAMOD_PKG
+# The repository of the include itself has it already
+[ -f addons/amxmodx/scripting/include/slot32.inc ] || fetch slot32 $SLOT32_PKG
+for package in "${EXTRA_PACKAGES[@]}"; do fetch $package; done
