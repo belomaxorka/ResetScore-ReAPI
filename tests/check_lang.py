@@ -1,9 +1,9 @@
-"""Checks the language files: the standard languages, same keys and format specifiers, nothing too long for the chat."""
+"""Checks the language files: known keys, same format specifiers, nothing too long for the chat. Shows how much is translated."""
 import re
 import sys
 from pathlib import Path
 
-# The languages AMX Mod X ships with, in its order
+# The languages AMX Mod X ships with. Others are welcome too
 LANGUAGES = "en de sr tr fr sv da pl nl es bp cz fi bg ro hu lt sk mk hr bs ru cn al pt".split()
 CHAT_LIMIT = 187
 TAG_LENGTH = 38  # longest tag, brackets, four color codes and a space
@@ -43,21 +43,27 @@ def check(path):
     if not english:
         errors.append(f"{path.name}: no [en] section")
         return
-    if list(languages) != LANGUAGES:
-        errors.append(f"{path.name}: expected exactly these languages in this order: {' '.join(LANGUAGES)}")
     source = "".join(f.read_text("utf-8") for f in (ROOT / "scripting").glob("*.sma"))
     used = set(re.findall(r'"([A-Z]{2,}_[A-Z0-9_]+)"', source))
     if used != set(english):
         errors.append(f"{path.name}: keys used in the code and present in [en] differ: {sorted(used ^ set(english))}")
     for code, texts in languages.items():
-        if texts.keys() != english.keys():
-            errors.append(f"{path.name}: [{code}] keys differ from [en]: {sorted(texts.keys() ^ english.keys())}")
+        if unknown := texts.keys() - english.keys():
+            errors.append(f"{path.name}: [{code}] keys that [en] does not have: {sorted(unknown)}")
         for key, text in texts.items():
             if SPECIFIER.findall(text) != SPECIFIER.findall(english.get(key, text)):
                 errors.append(f"{path.name}: [{code}] {key}: format specifiers differ from [en]")
             if TAG_LENGTH + chat_length(text) > CHAT_LIMIT:
                 errors.append(f"{path.name}: [{code}] {key}: longer than {CHAT_LIMIT} bytes")
-    print(f"{path.name}: {len(languages)} languages, {len(english)} keys")
+    # AMX Mod X shows the server language or English instead of a missing text
+    codes = dict.fromkeys([*LANGUAGES, *languages])
+    missing = {code: sorted(english.keys() - languages.get(code, {}).keys()) for code in codes}
+    total = len(codes) * len(english)
+    done = total - sum(map(len, missing.values()))
+    print(f"{path.name}: {done * 100 // total}% translated")
+    for code, keys in missing.items():
+        if keys:
+            print(f"  [{code}] not translated: {', '.join(keys)}")
 
 
 for file in sorted((ROOT / "data/lang").glob("*.txt")):

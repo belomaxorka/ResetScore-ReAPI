@@ -1,6 +1,10 @@
 # ResetScore
 
-[![Build](https://github.com/slot32-amxx/resetscore/actions/workflows/build.yml/badge.svg)](https://github.com/slot32-amxx/resetscore/actions/workflows/build.yml)
+[![Download](https://img.shields.io/github/v/release/slot32-amxx/resetscore?label=download&color=ffb000)](https://github.com/slot32-amxx/resetscore/releases/latest)
+[![AMX Mod X](https://img.shields.io/badge/AMX%20Mod%20X-1.9%20%7C%201.10-555)](#requirements)
+[![Translations](https://img.shields.io/endpoint?url=https%3A%2F%2Fslot32-amxx.github.io%2Fresetscore%2Ftranslations.json)](addons/amxmodx/data/lang/resetscore.txt)
+[![Build](https://github.com/slot32-amxx/resetscore/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/slot32-amxx/resetscore/actions/workflows/build.yml)
+[![Downloads](https://img.shields.io/github/downloads/slot32-amxx/resetscore/total?label=downloads&color=555)](https://github.com/slot32-amxx/resetscore/releases)
 
 AMX Mod X plugin for Counter-Strike 1.6 that lets players reset their own score (frags and deaths) without reconnecting. Built on ReAPI.
 
@@ -9,7 +13,7 @@ AMX Mod X plugin for Counter-Strike 1.6 that lets players reset their own score 
 - Resets frags and deaths and updates the scoreboard for everyone at once
 - Works from the console, the chat and the team chat
 - Configurable cooldown between resets and message tag
-- Messages in 25 languages, every language AMX Mod X ships with
+- Messages in the language of the player
 
 ## Screenshots
 
@@ -66,7 +70,7 @@ An existing config is never overwritten. To get cvars added by a newer version, 
 
 ## Translations
 
-All messages are in `addons/amxmodx/data/lang/resetscore.txt`. Corrections from native speakers are welcome.
+All messages are in `addons/amxmodx/data/lang/resetscore.txt`. Corrections and new languages are welcome.
 
 ## Building
 
