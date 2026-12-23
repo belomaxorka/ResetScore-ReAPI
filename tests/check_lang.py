@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 CHAT_LIMIT = 187
-TAG_LENGTH = 34  # longest tag in g_szTag, two color codes and a space
+TAG_LENGTH = 38  # longest tag in g_szTag, brackets, four color codes and a space
 MAX_NUMBER = len("-2147483648")
 ROOT = Path(__file__).resolve().parent.parent / "addons/amxmodx"
 SPECIFIER = re.compile(r"%(?:%|[-+0-9.]*[a-zA-Z])")

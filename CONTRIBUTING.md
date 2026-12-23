@@ -33,7 +33,8 @@ Only `addons/` gets into the archives; everything else is marked `export-ignore`
 ## Translations
 
 - Every message goes through the language file, printed with `%l`.
-- The tag before the messages is a cvar with the plugin name in square brackets by default.
+- Chat messages look the same in all plugins: `^1[^4PluginName^1] ^3Message`. The brackets have the default chat color, the plugin name is green, the message has the color of the player's team.
+- The plugin name in the tag is a cvar. The brackets and colors are added by the code, so language files contain only text.
 - All languages have the same keys with the same format specifiers.
 - A chat line is at most 187 bytes. Cyrillic letters take two bytes each, Chinese characters three.
 

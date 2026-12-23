@@ -17,9 +17,11 @@ AMX Mod X plugin for Counter-Strike 1.6 that lets players reset their own score 
 | --- | --- |
 | ![Scoreboard before the reset](.github/images/before.png) | ![Scoreboard after the reset](.github/images/after.png) |
 
-Messages in English and Russian:
+The message has the color of the player's team:
 
-![Plugin messages in the chat](.github/images/chat.png)
+| Counter-Terrorist | Terrorist |
+| --- | --- |
+| ![Chat message for a Counter-Terrorist](.github/images/chat-ct.png) | ![Chat message for a Terrorist](.github/images/chat-t.png) |
 
 ## Requirements
 
@@ -58,7 +60,7 @@ The plugin creates `addons/amxmodx/configs/plugins/resetscore.cfg` on the first 
 | --- | --- | --- |
 | `rs_cooldown` | `3.0` | Delay in seconds between two resets by the same player, `0` to disable |
 | `rs_hide_chat` | `0` | Hide the `/rs` command from the chat |
-| `rs_tag` | `[ResetScore]` | Tag before the messages, up to 31 bytes, empty for no tag |
+| `rs_tag` | `ResetScore` | Tag before the messages, up to 31 bytes. The brackets are added by the plugin. Empty for no tag |
 
 An existing config is never overwritten. To get cvars added by a newer version, delete the file or add them by hand.
 

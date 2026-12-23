@@ -31,7 +31,7 @@ public plugin_init()
 
 	bind_pcvar_float(create_cvar("rs_cooldown", "3.0", _, "Delay in seconds between two resets by the same player, 0 to disable", true, 0.0), g_flCooldown);
 	bind_pcvar_num(create_cvar("rs_hide_chat", "0", _, "Hide the /rs command from the chat", true, 0.0, true, 1.0), g_bHideChat);
-	bind_pcvar_string(create_cvar("rs_tag", "[ResetScore]", _, "Tag before the messages, empty for no tag"), g_szTag, charsmax(g_szTag));
+	bind_pcvar_string(create_cvar("rs_tag", "ResetScore", _, "Tag before the messages, without the brackets, empty for no tag"), g_szTag, charsmax(g_szTag));
 	AutoExecConfig(true, "resetscore");
 
 	g_iMsgScoreInfo = get_user_msgid("ScoreInfo");
@@ -89,6 +89,7 @@ ResetScore(const id)
 	client_cmd(id, "spk %s", SOUND_RESET);
 }
 
+// [Tag] message: default color brackets, green tag, message in the color of the player's team
 Print(const id, const szFormat[], any:...)
 {
 	new szMessage[192];
@@ -97,11 +98,11 @@ Print(const id, const szFormat[], any:...)
 
 	if (g_szTag[0])
 	{
-		client_print_color(id, print_team_default, "^4%s ^1%s", g_szTag, szMessage);
+		client_print_color(id, print_team_default, "^1[^4%s^1] ^3%s", g_szTag, szMessage);
 	}
 	else
 	{
-		client_print_color(id, print_team_default, "%s", szMessage);
+		client_print_color(id, print_team_default, "^3%s", szMessage);
 	}
 }
 

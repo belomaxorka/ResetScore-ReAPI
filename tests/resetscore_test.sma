@@ -56,7 +56,7 @@ public TestCommands()
 
 	new szTag[32];
 	get_cvar_string("rs_tag", szTag, charsmax(szTag));
-	Check(bool:equal(szTag, "[ResetScore]"), "default tag is [ResetScore] (%s)", szTag);
+	Check(bool:equal(szTag, "ResetScore"), "default tag is ResetScore (%s)", szTag);
 
 	set_cvar_float("rs_cooldown", 0.0);
 	g_iT = CreateBot("Terrorist", TEAM_TERRORIST);
