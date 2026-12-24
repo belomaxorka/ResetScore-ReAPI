@@ -9,6 +9,8 @@ LANGUAGES = "en de sr tr fr sv da pl nl es bp cz fi bg ro hu lt sk mk hr bs ru c
 COMMON = {"NO_ACC_COM", "MORE_CL_MATCHT", "CL_NOT_FOUND", "CLIENT_IMM", "CANT_PERF_DEAD", "CANT_PERF_BOT"}
 CHAT_LIMIT = 187
 TAG_LENGTH = 38  # longest tag, brackets, four color codes and a space
+# console_print() shows a player 125 bytes. The rest is for long names and for what stands before the text
+CONSOLE_LIMIT = 125 - 23
 MAX_NUMBER = len("-2147483648")
 ROOT = Path(__file__).resolve().parent.parent / "addons/amxmodx"
 SPECIFIER = re.compile(r"%(?:%|[-+0-9.]*[a-zA-Z])")
@@ -59,6 +61,8 @@ def check(path):
                 errors.append(f"{path.name}: [{code}] {key}: format specifiers differ from [en]")
             if TAG_LENGTH + chat_length(text) > CHAT_LIMIT:
                 errors.append(f"{path.name}: [{code}] {key}: longer than {CHAT_LIMIT} bytes")
+            elif chat_length(text) > CONSOLE_LIMIT:
+                errors.append(f"{path.name}: [{code}] {key}: longer than {CONSOLE_LIMIT} bytes, a player would not see the end in the console")
     # AMX Mod X shows the server language or English instead of a missing text
     codes = dict.fromkeys([*LANGUAGES, *languages])
     missing = {code: sorted(english.keys() - languages.get(code, {}).keys()) for code in codes}
@@ -69,6 +73,13 @@ def check(path):
         if keys:
             print(f"  [{code}] not translated: {', '.join(keys)}")
 
+
+# A file with a wrong name would be missing in the release, and the bots of the tests do not read messages
+sources = "".join(f.read_text("utf-8") for f in (ROOT / "scripting").glob("*.sma"))
+registered = set(re.findall(r'register_dictionary\("([^"]+)"\)', sources)) - {"common.txt"}
+existing = {file.name for file in (ROOT / "data/lang").glob("*.txt")}
+errors += [f"{name}: the plugin uses it, but there is no such file in data/lang" for name in sorted(registered - existing)]
+errors += [f"{name}: the plugin does not use it" for name in sorted(existing - registered)]
 
 for file in sorted((ROOT / "data/lang").glob("*.txt")):
     check(file)

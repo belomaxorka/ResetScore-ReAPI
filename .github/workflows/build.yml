@@ -33,6 +33,10 @@ jobs:
       - name: Check translations
         run: python3 tests/check_lang.py
 
+      # A tag cannot be deleted, so a missing text of the release has to be noticed before it
+      - name: Check the changelog
+        run: bash ci/check_changelog.sh
+
       - name: Install 32-bit libraries
         run: bash ci/install_libs.sh
 

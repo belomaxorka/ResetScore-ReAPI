@@ -19,9 +19,17 @@ rm -rf "$run" && mkdir -p build && cp -r .server "$run"
 cp -r .deps/rehlds/bin/$bin/. .deps/regamedll/bin/$bin/. "$run/"
 mkdir -p "$game/addons"
 for package in .deps/*/addons; do cp -r "$package/." "$game/addons/"; done
-cp -r addons/. "$game/addons/"
 plugins=$(find build/plugins build/tests -name "*.amxx" | sort)
-cp $plugins "$amxx/plugins/"
+archive=$(find build/plugins -name "*.zip")
+if [ -n "$archive" ]; then
+	# In CI the archive of the release is here too. It is installed like server owners do it
+	echo "Installing $archive"
+	if command -v unzip > /dev/null; then unzip -qo "$archive" -d "$game"; else python -m zipfile -e "$archive" "$game"; fi
+else
+	cp -r addons/. "$game/addons/"
+	find build/plugins -name "*.amxx" -exec cp {} "$amxx/plugins/" \;
+fi
+find build/tests -name "*.amxx" -exec cp {} "$amxx/plugins/" \;
 
 sed -i -E 's#^gamedll_linux.*#gamedll_linux "addons/metamod/metamod_i386.so"#; s#^gamedll .*#gamedll "addons/metamod/metamod.dll"#' "$game/liblist.gam"
 printf 'linux addons/amxmodx/dlls/amxmodx_mm_i386.so\nwin32 addons/amxmodx/dlls/amxmodx_mm.dll\n' > "$game/addons/metamod/plugins.ini"
