@@ -135,7 +135,7 @@ The files in `ci/`, `.github/` and the scripts in `tests/` are the same in all p
 2. Push a tag with the same version:
 
     ```bash
-    git tag v1.1.0
+    git tag -a v1.1.0 -m "v1.1.0"
     git push origin v1.1.0
     ```
 
