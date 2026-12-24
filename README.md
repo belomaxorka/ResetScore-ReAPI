@@ -31,6 +31,8 @@ The message has the color of the player's team:
 
 ## Requirements
 
+A server on Linux or Windows with:
+
 - [ReHLDS](https://github.com/rehlds/ReHLDS)
 - [ReGameDLL_CS](https://github.com/rehlds/ReGameDLL_CS)
 - [Metamod-r](https://github.com/rehlds/Metamod-R)
@@ -90,7 +92,7 @@ Important events are written to the usual log of AMX Mod X. To see more details 
 
 What all Slot32 plugins on the server have in common is set up once, in `addons/amxmodx/configs/slot32.ini`. The settings are [described on the website](https://slot32-amxx.github.io/settings/).
 
-One of them is a line with a link to the project in the console of the players, `console_ad = 0` turns it off.
+For example, `chat_tag` sets one tag in the chat for all plugins, and `console_ad = 0` turns off the line with a link to the project in the console of the players.
 
 ## For developers
 
@@ -119,7 +121,7 @@ public rs_reset_pre(const id, const iAdmin)
 
 ## Translations
 
-All messages are in `addons/amxmodx/data/lang/resetscore.txt`. Corrections and new languages are welcome.
+All messages are in `addons/amxmodx/data/lang/resetscore.txt`. Corrections and new languages are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md#translations).
 
 ## Building
 
