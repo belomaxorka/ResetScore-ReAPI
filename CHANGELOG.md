@@ -15,6 +15,7 @@ Versions follow [semantic versioning](https://semver.org).
 - `rs_access`: only players with one of these flags may reset their score. Everyone may by default.
 - `rs_sound`: turns the sound off.
 - For developers: other plugins can reset the score, cancel a reset and learn about it, see `resetscore.inc`.
+- `chat_tag` in `configs/slot32.ini`: one tag in the chat for all Slot32 plugins on the server, instead of `rs_tag`. Empty by default.
 - A line with a link to the project in the console of the players, once in 5 minutes. To turn it off, set `console_ad = 0` in `configs/slot32.ini`.
 
 ### Changed

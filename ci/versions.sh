@@ -13,4 +13,4 @@ REAPI_PKG="$GH/ReAPI/releases/download/5.29.0.358/reapi-bin-5.29.0.358.zip f33a7
 REHLDS_PKG="$GH/ReHLDS/releases/download/3.15.0.896/rehlds-bin-3.15.0.896.zip 997baeb7ef3842dab3e034d82dc651ebfe560c23b158adce660a6b97976b4e2b"
 REGAMEDLL_PKG="$GH/ReGameDLL_CS/releases/download/5.30.0.814/regamedll-bin-5.30.0.814.zip 457f5c96a4d10280fcad47f106cbd5be86363a47df1ccab91c514e9d1bc6fd18"
 METAMOD_PKG="$GH/Metamod-R/releases/download/1.3.0.149/metamod-bin-1.3.0.149.zip ede7f59c4e0220afe8c02aa348a130cce527f87d36ffdb674e37a501ce57be94"
-SLOT32_PKG="https://github.com/slot32-amxx/slot32-inc/releases/download/v1.0.0/slot32-1.0.0.zip 72aa29a0bae590071b7340463357aa5c988b997a4ff121eae2f395c4231e878c"
+SLOT32_PKG="https://github.com/slot32-amxx/slot32-inc/releases/download/v1.1.0/slot32-1.1.0.zip cac3567272d8d0df03a367cf767e66f67fefff301ee3943c318ccd823d105411"
