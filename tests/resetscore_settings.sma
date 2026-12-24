@@ -1,6 +1,6 @@
 // Goes through the combinations of the settings and compares each with what the README promises.
 // Bots get no messages and no sounds, so the source of the plugin is compiled into this test and they are caught here.
-// Nothing else differs from the release. Starts after resetscore_admin.sma and stops the server
+// Nothing else differs from the release. Starts after resetscore_auto.sma and stops the server
 #include <amxmodx>
 #include <fakemeta>
 
@@ -54,6 +54,12 @@ public TestStart()
 {
 	// It belongs to a standard plugin that is not on this server
 	register_cvar("amx_show_activity", "2");
+
+	// Thousands of deaths: no new round, nothing to drop, and a suicide takes a frame
+	set_cvar_num("mp_round_infinite", 1);
+	set_cvar_num("mp_ct_give_player_knife", 0);
+	set_cvar_string("mp_ct_default_weapons_secondary", "");
+	server_cmd("sys_ticrate 1000");
 
 	g_iPlayer = CreateBot("Player", "t");
 	g_iOther = CreateBot("Other", "z");
@@ -111,7 +117,7 @@ public TestOwnResets()
 
 	Check(!g_iWrong, "%d combinations for a reset of the own score (%d wrong)", iTotal, g_iWrong);
 	g_iCase = g_iWrong = 0;
-	TestAdminResets();
+	TestAutoResets();
 }
 
 TestOwnReset(iCase)
@@ -173,6 +179,98 @@ TestOwnReset(iCase)
 		Check(false, "%s, rs_access ^"%s^", rs_cooldown %d, rs_sound %d, rs_announce %d, rs_hide_chat %d, %s, score %d:%d%s. Wrong:%s%s%s%s%s%s", iChat ? "/rs" : "rs",
 			ACCESS[iAccess], COOLDOWNS[iCooldown], iSound, iAnnounce, iHide, iRecent ? "second try" : "first try", SCORES[iScore][0], SCORES[iScore][1], iCancel ? ", cancelled by a plugin" : "",
 			bScore ? "" : " score", bAnswer ? "" : " answer", bOthers ? "" : " announcement", bSound ? "" : " sound", bHidden ? "" : " chat", bCooldown ? "" : " next try");
+	}
+}
+
+// What happens after a death. A suicide is the last digit of the case: the first half are deaths by the world
+public TestAutoResets()
+{
+	new iHalf = 2 * sizeof(ACCESS) * sizeof(COOLDOWNS) * 2 * sizeof(SCORES) * 2 * 2 * 2;
+
+	for (new i = 0; i < PER_FRAME && g_iCase < iHalf; i++)
+	{
+		DieInCase(g_iCase);
+		CheckAutoReset(g_iCase++);
+	}
+
+	if (g_iCase < iHalf)
+	{
+		set_task(0.1, "TestAutoResets");
+		return;
+	}
+
+	DieInCase(g_iCase);
+	RequestFrame("TestAutoResetsAfterSuicide", iHalf * 2);
+}
+
+public TestAutoResetsAfterSuicide(const iTotal)
+{
+	CheckAutoReset(g_iCase++);
+
+	if (g_iCase < iTotal)
+	{
+		DieInCase(g_iCase);
+		RequestFrame("TestAutoResetsAfterSuicide", iTotal);
+		return;
+	}
+
+	Check(!g_iWrong, "%d combinations for an automatic reset (%d wrong)", iTotal, g_iWrong);
+	g_iCase = g_iWrong = 0;
+	TestAdminResets();
+}
+
+DieInCase(iCase)
+{
+	new iAuto = Next(iCase, 2), iAccess = Next(iCase, sizeof(ACCESS)), iCooldown = Next(iCase, sizeof(COOLDOWNS)), iRecent = Next(iCase, 2);
+	new iScore = Next(iCase, sizeof(SCORES)), iCancel = Next(iCase, 2), iSound = Next(iCase, 2), iAnnounce = Next(iCase, 2);
+
+	rg_round_respawn(g_iPlayer);
+	Prepare(COOLDOWNS[iCooldown], bool:iRecent);
+	set_cvar_num("rs_auto_reset", iAuto);
+	set_cvar_string("rs_access", ACCESS[iAccess]);
+	set_cvar_num("rs_sound", iSound);
+	set_cvar_num("rs_announce", iAnnounce);
+	SetScore(SCORES[iScore][0], SCORES[iScore][1]);
+	g_bCancel = bool:iCancel;
+	Forget();
+
+	if (iCase)
+	{
+		set_member(g_iPlayer, m_fNextSuicideTime, 0.0);
+		dllfunc(DLLFunc_ClientKill, g_iPlayer);
+		return;
+	}
+
+	rg_multidmg_clear();
+	rg_multidmg_add(0, g_iPlayer, 1000.0, DMG_FALL);
+	rg_multidmg_apply(0, 0);
+}
+
+CheckAutoReset(iCase)
+{
+	new iAuto = Next(iCase, 2), iAccess = Next(iCase, sizeof(ACCESS)), iCooldown = Next(iCase, sizeof(COOLDOWNS)), iRecent = Next(iCase, 2);
+	new iScore = Next(iCase, sizeof(SCORES)), iCancel = Next(iCase, 2), iSound = Next(iCase, 2), iAnnounce = Next(iCase, 2);
+
+	// What the README promises
+	new bool:bReset = iAuto && !equal(ACCESS[iAccess], "m") && !iScore && !iCancel;
+	new szAnswer[192];
+
+	if (bReset)
+	{
+		formatex(szAnswer, charsmax(szAnswer), "^3%L", g_iPlayer, "RS_AUTO");
+	}
+
+	new bool:bScore = !is_user_alive(g_iPlayer) && (bReset ? IsScore(0, 0) : IsScore(SCORES[iScore][0] - (iCase ? 1 : 0), SCORES[iScore][1] + 1));
+	new bool:bAnswer = IsChat(g_iPlayer, szAnswer);
+	new bool:bOthers = !g_iChats[g_iOther] && !g_iChats[g_iBoss];
+	new bool:bSound = g_iSounds[g_iPlayer] == (bReset && iSound ? 1 : 0) && !g_iSounds[g_iOther] && !g_iSounds[g_iBoss];
+	new bool:bCooldown = MustWait() == (COOLDOWNS[iCooldown] > 0 && iRecent);
+
+	if (!(bScore && bAnswer && bOthers && bSound && bCooldown) && ++g_iWrong <= 5)
+	{
+		Check(false, "%s, rs_auto_reset %d, rs_access ^"%s^", rs_cooldown %d%s, rs_sound %d, rs_announce %d, score %d:%d%s. Wrong:%s%s%s%s%s", iCase ? "suicide" : "death by the world", iAuto,
+			ACCESS[iAccess], COOLDOWNS[iCooldown], iRecent ? " after an own reset" : "", iSound, iAnnounce, SCORES[iScore][0], SCORES[iScore][1], iCancel ? ", cancelled by a plugin" : "",
+			bScore ? "" : " score", bAnswer ? "" : " answer", bOthers ? "" : " announcement", bSound ? "" : " sound", bCooldown ? "" : " next try");
 	}
 }
 
@@ -302,6 +400,8 @@ CreateBot(const szName[], const szFlags[])
 	dllfunc(DLLFunc_ClientConnect, id, szName, "127.0.0.1", szReject);
 	dllfunc(DLLFunc_ClientPutInServer, id);
 	rg_join_team(id, TEAM_CT);
+	// A bot does not get there by itself, and the game would refuse to kill it on its own command
+	set_member(id, m_iJoiningState, JOINED);
 	remove_user_flags(id);
 	set_user_flags(id, read_flags(szFlags));
 	return id;

@@ -19,6 +19,9 @@ Every reset by a bot also checks that life, team, money, health, weapons and the
 | New player in the slot of another one | Yes | Does not inherit the cooldown | Bots |
 | Change of the map | Yes | The game starts with a zero score, the settings are read again | Bots, five maps in a row |
 | Full server | Yes | The last slot works too | Bots, 32 players |
+| Death with the score 0:0 | Yes | The score is reset after the game has counted the death, the killer keeps the frag. After a suicide it is done in the next frame, because the game gives the lost frag back to players who go to the spectators or are moved by another plugin | Bots: killed by an enemy, a teammate, the world, the own grenade and `kill` on `de_train`, by the world on the four maps above; the message and the scoreboard in the game |
+| Death with another score | Nothing to do | The score stays as the game has counted it | Bots, `de_train` |
+| Explosion of the bomb | Nothing to do | The game does not count this death, so 0:0 stays without a reset and without a message | Bots, `de_train` |
 | Reset by an admin | Yes | The name, a part of it or the userid is enough. Admins with immunity are protected | Bots, `de_inferno` |
 | HLTV | Not relevant | HLTV has no score and sends no commands | |
 
@@ -31,5 +34,6 @@ Settings that take part in one decision are checked in every combination by `res
 | Whether players reset their own score | `rs_access`, `rs_cooldown`, a reset just before, the score, a plugin that cancels the reset | No access, then the cooldown, then a zero score, then the other plugin. The player gets one answer, about the first of them; the other plugin explains its reason itself. A refusal does not start the cooldown |
 | Who hears about it | The same and `rs_sound`, `rs_announce` | Only after a real reset: the sound for the player, the announcement for all the others. The two do not depend on each other |
 | Whether `/rs` is seen in the chat | The same and `rs_hide_chat` | Only `rs_hide_chat`, whatever the answer is. The console commands never get to the chat |
+| Automatic reset after a death | `rs_auto_reset`, `rs_access`, `rs_cooldown`, a reset just before, `rs_sound`, `rs_announce`, the score before the death, a plugin that cancels the reset, a suicide or not | Only 0:0, and only if it is turned on, the player has access and no plugin cancels it. Otherwise there is no answer at all. `rs_cooldown` neither prevents it nor is started by it, `rs_announce` does not matter, `rs_sound` works as usual |
 | Reset by an admin | `amx_show_activity` and all the settings above | None of our settings matters: no waiting, no sound, no announcement, and the cooldown of the player stays as it was. `amx_show_activity` decides who sees it |
 | Tag before the messages | `rs_tag`, `chat_tag` of `slot32.ini` | `chat_tag`. Without both there are no brackets |

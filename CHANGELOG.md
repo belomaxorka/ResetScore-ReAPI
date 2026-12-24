@@ -4,6 +4,16 @@ Versions follow [semantic versioning](https://semver.org).
 
 ## Unreleased
 
+### Upgrading
+
+- The new automatic reset is on after the update, also if the existing config does not have `rs_auto_reset`. To turn it off, add `rs_auto_reset "0"` to `configs/plugins/resetscore.cfg` and change the map.
+- Replace both `resetscore.amxx` and `data/lang/resetscore.txt`: the old language file does not have the new message.
+
+### Added
+
+- `rs_auto_reset`: when a player with the score 0:0 dies, the score is reset without `/rs`, and the player is told about it in the chat. This happens after every such death until the first frag. On by default.
+- For developers: `rs_reset_pre` and `rs_reset_post` are called for the automatic reset too, with `iAdmin` 0.
+
 ### Fixed
 
 - For developers: `resetscore.inc` and the README say that `iAdmin` is also 0 when `amx_resetscore` is used in the console of the server, and what happens while ResetScore is paused.
