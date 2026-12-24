@@ -2,6 +2,13 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+### Fixed
+
+- For developers: `resetscore.inc` and the README say that `iAdmin` is also 0 when `amx_resetscore` is used in the console of the server, and what happens while ResetScore is paused.
+- Long messages in Bulgarian and Macedonian are no longer cut in the console.
+
 ## 1.2.0 - 2026-12-24
 
 ### Upgrading

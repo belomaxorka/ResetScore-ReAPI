@@ -150,7 +150,7 @@ RS_ADMIN_RESET_1 = АДМИН: нулиран е резултатът на %s
 RS_ADMIN_RESET_2 = АДМИН %s: нулиран е резултатът на %s
 RS_ADMIN_DONE = Резултатът на %s е нулиран.
 RS_ADMIN_NOTHING = Резултатът на %s вече е нула.
-RS_ADMIN_CANCELLED = Друг плъгин не позволи нулирането на резултата на %s.
+RS_ADMIN_CANCELLED = Друг плъгин не позволи нулиране за %s.
 
 [ro]
 RS_SUCCESS = Ți-ai resetat scorul!
@@ -205,7 +205,7 @@ RS_ADMIN_RESET_1 = АДМИН: ресетиран е резултатот на %
 RS_ADMIN_RESET_2 = АДМИН %s: ресетиран е резултатот на %s
 RS_ADMIN_DONE = Резултатот на %s е ресетиран.
 RS_ADMIN_NOTHING = Резултатот на %s веќе е нула.
-RS_ADMIN_CANCELLED = Друг плагин не дозволи ресетирање на резултатот на %s.
+RS_ADMIN_CANCELLED = Друг плагин не дозволи ресетирање за %s.
 
 [hr]
 RS_SUCCESS = Vaš rezultat je poništen!
