@@ -26,11 +26,13 @@ new g_iMsgScoreInfo;
 new g_iForwardPre;
 new g_iForwardPost;
 new Float:g_flNextReset[MAX_PLAYERS + 1];
+new bool:g_bHadScore[MAX_PLAYERS + 1];
 
 new Float:g_flCooldown;
 new bool:g_bHideChat;
 new bool:g_bSound;
 new bool:g_bAnnounce;
+new bool:g_bAutoReset;
 new g_szAccess[32];
 
 public plugin_natives()
@@ -57,7 +59,11 @@ public plugin_init()
 	bind_pcvar_string(create_cvar("rs_access", "", _, "Flags from users.ini that allow to reset the own score, any of them is enough. Empty for everyone"), g_szAccess, charsmax(g_szAccess));
 	bind_pcvar_num(create_cvar("rs_sound", "1", _, "Play a sound after a reset", true, 0.0, true, 1.0), g_bSound);
 	bind_pcvar_num(create_cvar("rs_announce", "0", _, "Tell the other players in the chat who has reset the own score", true, 0.0, true, 1.0), g_bAnnounce);
+	bind_pcvar_num(create_cvar("rs_auto_reset", "1", _, "Reset the score by itself when a player with the score 0:0 dies, 0 to turn it off", true, 0.0, true, 1.0), g_bAutoReset);
 	AutoExecConfig(true, "resetscore");
+
+	RegisterHookChain(RG_CSGameRules_PlayerKilled, "OnPlayerKilledPre", false);
+	RegisterHookChain(RG_CSGameRules_PlayerKilled, "OnPlayerKilledPost", true);
 
 	g_iMsgScoreInfo = get_user_msgid("ScoreInfo");
 	g_iForwardPre = CreateMultiForward("rs_reset_pre", ET_STOP, FP_CELL, FP_CELL);
@@ -130,6 +136,42 @@ public CmdAdmin(const id, const iLevel, const iCommand)
 	return PLUGIN_HANDLED;
 }
 
+public OnPlayerKilledPre(const id, const iKiller)
+{
+	// The game takes a frag for a suicide, so the score after the death does not tell what it was
+	g_bHadScore[id] = HasScore(id);
+}
+
+// The game has counted the death and sent the scoreboard by now
+public OnPlayerKilledPost(const id, const iKiller)
+{
+	if (g_bHadScore[id])
+	{
+		return;
+	}
+
+	if (id == iKiller)
+	{
+		// Some changes of the team are a suicide too, and the game gives the lost frag back after this call.
+		// A reset right here would leave the player with a frag for nothing
+		RequestFrame("OnFrameAfterSuicide", get_user_userid(id));
+		return;
+	}
+
+	ResetAfterDeath(id);
+}
+
+public OnFrameAfterSuicide(const iUserId)
+{
+	new id = find_player("k", iUserId);
+
+	// A positive score means a kill in the same frame, for example with a grenade thrown before
+	if (id && Float:get_entvar(id, var_frags) <= 0.0)
+	{
+		ResetAfterDeath(id);
+	}
+}
+
 public bool:NativeResetPlayer(const iPlugin, const iParams)
 {
 	enum { ArgPlayer = 1, ArgAdmin };
@@ -181,15 +223,31 @@ ResetOwnScore(const id)
 	g_flNextReset[id] = get_gametime() + g_flCooldown;
 
 	s32_print(id, "%l", "RS_SUCCESS");
-
-	if (g_bSound)
-	{
-		client_cmd(id, "spk %s", SOUND_RESET);
-	}
+	PlayResetSound(id);
 
 	if (g_bAnnounce)
 	{
 		AnnounceReset(id);
+	}
+}
+
+// Nobody has asked for this reset: a refusal is silent, the others are not told and the cooldown is left alone
+ResetAfterDeath(const id)
+{
+	if (!g_bAutoReset || !s32_has_access(id, g_szAccess) || !ResetScore(id, 0))
+	{
+		return;
+	}
+
+	s32_print(id, "%l", "RS_AUTO");
+	PlayResetSound(id);
+}
+
+PlayResetSound(const id)
+{
+	if (g_bSound)
+	{
+		client_cmd(id, "spk %s", SOUND_RESET);
 	}
 }
 

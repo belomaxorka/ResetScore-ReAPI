@@ -12,6 +12,7 @@ AMX Mod X plugin for Counter-Strike 1.6 that lets players reset their own score 
 
 - Resets frags and deaths and updates the scoreboard for everyone at once
 - Works from the console, the chat and the team chat
+- Resets the score by itself when a player dies before the first frag
 - Admins can reset the score of another player
 - Resetting the own score can be limited to players with certain flags
 - Cooldown, sound and the tag before the messages can be changed
@@ -83,12 +84,14 @@ The plugin creates `addons/amxmodx/configs/plugins/resetscore.cfg` on the first 
 | `rs_access` | | Flags from `users.ini` that allow to reset the own score, for example `t`. With several flags any of them is enough. Empty or `0` for everyone |
 | `rs_sound` | `1` | Play a sound after a reset, `0` to turn it off |
 | `rs_announce` | `0` | `1` to tell the other players in the chat who has reset their score. Resets by an admin are shown according to `amx_show_activity` |
+| `rs_auto_reset` | `1` | Reset the score by itself when a player with the score 0:0 dies, `0` to turn it off |
 | `rs_tag` | `ResetScore` | Tag before the messages, up to 31 bytes. The brackets are added by the plugin. Empty for no tag. Not used if all Slot32 plugins on the server have one tag, see below |
 
 How the settings work together:
 
 - A player who may not reset the score is told the first reason that applies: no flag from `rs_access`, `rs_cooldown` is not over yet, the score is already zero. A reset that was refused does not start the cooldown.
-- `rs_sound` and `rs_announce` are only for players who reset their own score, and only if it was really reset.
+- `rs_sound` and `rs_announce` are only for players who reset their own score, and only if it was really reset. `rs_sound` is also for the automatic reset, `rs_announce` is not.
+- `rs_auto_reset` looks at the score before the death: only 0:0 is reset, after every such death until the first frag. The player is told about it in the chat. Players without a flag from `rs_access` keep their score and get no message. `rs_cooldown` does not prevent this reset and is not started by it.
 - `rs_hide_chat` hides `/rs` always, also when the reset is refused. The player still gets the answer.
 - `amx_resetscore` does not depend on any of these settings and does not start the cooldown of the player.
 
@@ -112,7 +115,7 @@ Other plugins can reset the score, cancel a reset or learn about it. Everything 
 | `rs_reset_post` | Called after a reset, gets the old frags and deaths |
 | `rs_reset_player` | Resets the score of a player |
 
-For example, the score of players with less than 10 deaths may be reset only by an admin in the game. The console of the server and other plugins have `iAdmin` 0 too, like a player who does it without help:
+For example, the score of players with less than 10 deaths may be reset only by an admin in the game. The console of the server, other plugins and the automatic reset after a death have `iAdmin` 0 too, like a player who does it without help:
 
 ```pawn
 #include <amxmodx>
@@ -124,6 +127,8 @@ public rs_reset_pre(const id, const iAdmin)
 	return !iAdmin && get_member(id, m_iDeaths) < 10 ? PLUGIN_HANDLED : PLUGIN_CONTINUE;
 }
 ```
+
+`rs_reset_pre` is also called for the automatic reset. A plugin that cancels resets and tells the player the reason will do so after a death too, although the player has not used `/rs`.
 
 [api_example.sma](tests/api_example.sma) shows a plugin that works with ResetScore and without it.
 

@@ -73,7 +73,7 @@ public TestStart()
 		case 3: TestFullServer();
 	}
 
-	user_kill(g_iCT);
+	TestAutoReset(g_iCT);
 	TestReset(g_iCT, "dead Counter-Terrorist");
 	TestReset(CreateBot("Spectator", TEAM_SPECTATOR), "spectator");
 
@@ -176,6 +176,20 @@ TestReset(const id, const szName[])
 	}
 
 	Check(bSame, "%s: %s: life, team, money, health, weapons and VIP are the same", g_szMap, szName);
+}
+
+TestAutoReset(const id)
+{
+	SetScore(id, 0, 0);
+	g_iBroadcasts = 0;
+	g_iTeamSent = -1;
+
+	rg_multidmg_clear();
+	rg_multidmg_add(0, id, 1000.0, DMG_FALL);
+	rg_multidmg_apply(0, 0);
+
+	// The game sends the score with the death first
+	Check(!is_user_alive(id) && IsScore(id, 0, 0) && g_iBroadcasts == 2 && g_iTeamSent == get_member(id, m_iTeam), "%s: a death with a zero score is reset", g_szMap);
 }
 
 GetState(const id, aState[State])

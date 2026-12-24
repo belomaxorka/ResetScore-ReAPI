@@ -40,8 +40,8 @@ public RunTests()
 	TestAccess();
 	TestAdmin();
 
-	// Goes on in resetscore_settings.sma
-	server_cmd("changelevel de_nuke");
+	// Goes on in resetscore_auto.sma
+	server_cmd("changelevel de_train");
 }
 
 TestAccess()
