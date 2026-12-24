@@ -29,9 +29,7 @@ new Float:g_flNextReset[MAX_PLAYERS + 1];
 new bool:g_bHadScore[MAX_PLAYERS + 1];
 
 new Float:g_flCooldown;
-new bool:g_bHideChat;
 new bool:g_bSound;
-new bool:g_bAnnounce;
 new bool:g_bAutoReset;
 new g_szAccess[32];
 
@@ -55,10 +53,8 @@ public plugin_init()
 
 	s32_init("rs_tag", "ResetScore");
 	bind_pcvar_float(create_cvar("rs_cooldown", "3.0", _, "Delay in seconds between two resets by the same player, 0 to disable", true, 0.0), g_flCooldown);
-	bind_pcvar_num(create_cvar("rs_hide_chat", "0", _, "Hide the /rs command from the chat", true, 0.0, true, 1.0), g_bHideChat);
 	bind_pcvar_string(create_cvar("rs_access", "", _, "Flags from users.ini that allow to reset the own score, any of them is enough. Empty for everyone"), g_szAccess, charsmax(g_szAccess));
 	bind_pcvar_num(create_cvar("rs_sound", "1", _, "Play a sound after a reset", true, 0.0, true, 1.0), g_bSound);
-	bind_pcvar_num(create_cvar("rs_announce", "0", _, "Tell the other players in the chat who has reset the own score", true, 0.0, true, 1.0), g_bAnnounce);
 	bind_pcvar_num(create_cvar("rs_auto_reset", "1", _, "Reset the score by itself when a player with the score 0:0 dies, 0 to turn it off", true, 0.0, true, 1.0), g_bAutoReset);
 	AutoExecConfig(true, "resetscore");
 
@@ -86,9 +82,7 @@ public CmdConsole(const id)
 public CmdChat(const id)
 {
 	ResetOwnScore(id);
-
-	// HANDLED_MAIN hides the message, but lets other plugins see it
-	return g_bHideChat ? PLUGIN_HANDLED_MAIN : PLUGIN_CONTINUE;
+	return PLUGIN_CONTINUE;
 }
 
 public CmdAdmin(const id, const iLevel, const iCommand)
@@ -224,14 +218,9 @@ ResetOwnScore(const id)
 
 	s32_print(id, "%l", "RS_SUCCESS");
 	PlayResetSound(id);
-
-	if (g_bAnnounce)
-	{
-		AnnounceReset(id);
-	}
 }
 
-// Nobody has asked for this reset: a refusal is silent, the others are not told and the cooldown is left alone
+// Nobody has asked for this reset: a refusal is silent and the cooldown is left alone
 ResetAfterDeath(const id)
 {
 	if (!g_bAutoReset || !s32_has_access(id, g_szAccess) || !ResetScore(id, 0))
@@ -248,21 +237,6 @@ PlayResetSound(const id)
 	if (g_bSound)
 	{
 		client_cmd(id, "spk %s", SOUND_RESET);
-	}
-}
-
-AnnounceReset(const id)
-{
-	new szName[MAX_NAME_LENGTH];
-	get_user_name(id, szName, charsmax(szName));
-
-	for (new iPlayer = 1; iPlayer <= MaxClients; iPlayer++)
-	{
-		// The player has already got RS_SUCCESS
-		if (iPlayer != id && is_user_connected(iPlayer))
-		{
-			s32_print(iPlayer, "%l", "RS_ANNOUNCE", szName);
-		}
 	}
 }
 

@@ -70,10 +70,6 @@ TestAccess()
 	SetFlags(id, ADMIN_LEVEL_H);
 	Check(ResetsOwnScore(id), "one flag of several is enough");
 
-	set_cvar_num("rs_announce", 1);
-	Check(ResetsOwnScore(id), "reset with the message to the other players");
-	set_cvar_num("rs_announce", 0);
-
 	set_cvar_string("rs_access", "");
 }
 

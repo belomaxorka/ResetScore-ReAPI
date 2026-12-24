@@ -80,19 +80,17 @@ The plugin creates `addons/amxmodx/configs/plugins/resetscore.cfg` on the first 
 | Cvar | Default | Description |
 | --- | --- | --- |
 | `rs_cooldown` | `3.0` | Delay in seconds between two resets by the same player, `0` to disable |
-| `rs_hide_chat` | `0` | Hide the `/rs` command from the chat |
 | `rs_access` | | Flags from `users.ini` that allow to reset the own score, for example `t`. With several flags any of them is enough. Empty or `0` for everyone |
 | `rs_sound` | `1` | Play a sound after a reset, `0` to turn it off |
-| `rs_announce` | `0` | `1` to tell the other players in the chat who has reset their score. Resets by an admin are shown according to `amx_show_activity` |
 | `rs_auto_reset` | `1` | Reset the score by itself when a player with the score 0:0 dies, `0` to turn it off |
 | `rs_tag` | `ResetScore` | Tag before the messages, up to 31 bytes. The brackets are added by the plugin. Empty for no tag. Not used if all Slot32 plugins on the server have one tag, see below |
 
 How the settings work together:
 
 - A player who may not reset the score is told the first reason that applies: no flag from `rs_access`, `rs_cooldown` is not over yet, the score is already zero. A reset that was refused does not start the cooldown.
-- `rs_sound` and `rs_announce` are only for players who reset their own score, and only if it was really reset. `rs_sound` is also for the automatic reset, `rs_announce` is not.
+- `rs_sound` is for players who reset their own score and for the automatic reset, and only if the score was really reset.
 - `rs_auto_reset` looks at the score before the death: only 0:0 is reset, after every such death until the first frag. The player is told about it in the chat. Players without a flag from `rs_access` keep their score and get no message. `rs_cooldown` does not prevent this reset and is not started by it.
-- `rs_hide_chat` hides `/rs` always, also when the reset is refused. The player still gets the answer.
+- `/rs` stays in the chat like any other message, but only the player who wrote it gets the answer of the plugin.
 - `amx_resetscore` does not depend on any of these settings and does not start the cooldown of the player.
 
 An existing config is never overwritten. To get cvars added by a newer version, delete the file or add them by hand.

@@ -18,6 +18,14 @@ public plugin_init()
 
 	new szMap[32];
 	get_mapname(szMap, charsmax(szMap));
+
+	if (equal(szMap, "de_dust"))
+	{
+		// Before resetscore_modes.sma changes the settings
+		set_task(1.0, "TestOldConfig");
+		return;
+	}
+
 	g_bActive = bool:equal(szMap, "de_dust2");
 
 	if (!g_bActive)
@@ -66,9 +74,10 @@ public TestCommands()
 {
 	Check(bool:file_exists(CONFIG), "config is created");
 	Check(get_cvar_float("rs_cooldown") == 3.0, "default cooldown is 3 seconds");
-	Check(get_cvar_num("rs_hide_chat") == 0, "chat command is visible by default");
 
-	new szTag[32];
+	new szTag[32], szAccess[32];
+	get_cvar_string("rs_access", szAccess, charsmax(szAccess));
+	Check(!szAccess[0], "everyone has access by default (%s)", szAccess);
 	get_cvar_string("rs_tag", szTag, charsmax(szTag));
 	Check(bool:equal(szTag, "ResetScore"), "default tag is ResetScore (%s)", szTag);
 
@@ -93,20 +102,11 @@ public TestCommands()
 	Run(g_iT, 0, 0, "no_such_command");
 	Check(g_iUnknown == 1, "the test notices unknown commands");
 
-	set_task(2.0, "TestHiddenChat");
+	TestCooldown();
 }
 
-// Separate from the first chat message because of the chat flood protection in the game
-public TestHiddenChat()
+TestCooldown()
 {
-	set_cvar_num("rs_hide_chat", 1);
-	TestReset(g_iT, 1, 1, "say", "/rs", "hidden chat: say /rs");
-	Check(g_iChat == 0, "say /rs is hidden with rs_hide_chat 1");
-
-	set_cvar_num("rs_hide_chat", 0);
-	TestReset(g_iT, 1, 1, "say", "/rs", "visible chat: say /rs");
-	Check(g_iChat == 1, "say /rs is visible again with rs_hide_chat 0");
-
 	set_cvar_float("rs_cooldown", 2.0);
 	TestReset(g_iT, 1, 1, "rs", "", "first reset with a cooldown");
 	Run(g_iT, 6, 6, "rs");
@@ -131,8 +131,29 @@ public TestCooldownEnd()
 {
 	TestReset(g_iT, 6, 6, "rs", "", "reset works after the cooldown");
 
+	// A config of version 1.2.0, the removed settings stand before the others
+	delete_file(CONFIG);
+	write_file(CONFIG, "rs_hide_chat ^"1^"");
+	write_file(CONFIG, "rs_announce ^"1^"");
+	write_file(CONFIG, "rs_cooldown ^"7.0^"");
+	write_file(CONFIG, "rs_access ^"t^"");
+	write_file(CONFIG, "rs_sound ^"0^"");
+
 	// Goes on in resetscore_modes.sma
 	server_cmd("changelevel de_dust");
+}
+
+public TestOldConfig()
+{
+	new szAccess[32];
+	get_cvar_string("rs_access", szAccess, charsmax(szAccess));
+	Check(get_cvar_float("rs_cooldown") == 7.0 && equal(szAccess, "t") && !get_cvar_num("rs_sound"), "an old config is read to the end");
+	Check(!cvar_exists("rs_hide_chat") && !cvar_exists("rs_announce"), "the removed settings do not come back with it");
+
+	// The next maps start with a new one
+	delete_file(CONFIG);
+	set_cvar_string("rs_access", "");
+	set_cvar_num("rs_sound", 1);
 }
 
 TestReset(const id, const iFrags, const iDeaths, const szCommand[], const szArg[], const szName[])
