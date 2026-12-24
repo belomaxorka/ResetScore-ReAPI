@@ -30,7 +30,6 @@ new Float:g_flNextReset[MAX_PLAYERS + 1];
 new Float:g_flCooldown;
 new bool:g_bHideChat;
 new bool:g_bSound;
-new bool:g_bCenter;
 new g_szAccess[32];
 
 public plugin_natives()
@@ -56,7 +55,6 @@ public plugin_init()
 	bind_pcvar_num(create_cvar("rs_hide_chat", "0", _, "Hide the /rs command from the chat", true, 0.0, true, 1.0), g_bHideChat);
 	bind_pcvar_string(create_cvar("rs_access", "", _, "Flags from users.ini that allow to reset the own score, any of them is enough. Empty for everyone"), g_szAccess, charsmax(g_szAccess));
 	bind_pcvar_num(create_cvar("rs_sound", "1", _, "Play a sound after a reset", true, 0.0, true, 1.0), g_bSound);
-	bind_pcvar_num(create_cvar("rs_message_place", "0", _, "Where the player sees the messages: 0 - chat, 1 - center of the screen", true, 0.0, true, 1.0), g_bCenter);
 	AutoExecConfig(true, "resetscore");
 
 	g_iMsgScoreInfo = get_user_msgid("ScoreInfo");
@@ -154,7 +152,7 @@ ResetOwnScore(const id)
 
 	if (!HasAccess(id))
 	{
-		PrintMessage(id, "NO_ACC_COM");
+		s32_print(id, "%l", "NO_ACC_COM");
 		return;
 	}
 
@@ -162,13 +160,13 @@ ResetOwnScore(const id)
 
 	if (flTimeLeft > 0.0)
 	{
-		PrintMessage(id, "RS_COOLDOWN", floatround(flTimeLeft, floatround_ceil));
+		s32_print(id, "%l", "RS_COOLDOWN", floatround(flTimeLeft, floatround_ceil));
 		return;
 	}
 
 	if (!HasScore(id))
 	{
-		PrintMessage(id, "RS_NOTHING");
+		s32_print(id, "%l", "RS_NOTHING");
 		return;
 	}
 
@@ -180,7 +178,7 @@ ResetOwnScore(const id)
 
 	g_flNextReset[id] = get_gametime() + g_flCooldown;
 
-	PrintMessage(id, "RS_SUCCESS");
+	s32_print(id, "%l", "RS_SUCCESS");
 
 	if (g_bSound)
 	{
@@ -212,18 +210,6 @@ bool:ResetScore(const id, const iAdmin)
 
 	ExecuteForward(g_iForwardPost, iResult, id, iAdmin, iFrags, iDeaths);
 	return true;
-}
-
-PrintMessage(const id, const szKey[], const iSeconds = 0)
-{
-	if (g_bCenter)
-	{
-		client_print(id, print_center, "%L", id, szKey, iSeconds);
-	}
-	else
-	{
-		s32_print(id, "%l", szKey, iSeconds);
-	}
 }
 
 bool:HasAccess(const id)
