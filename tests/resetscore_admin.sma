@@ -61,7 +61,13 @@ TestAccess()
 	SetFlags(id, ADMIN_LEVEL_H);
 	Check(ResetsOwnScore(id), "player with the flag may reset");
 
+	SetFlags(id, ADMIN_USER);
+	Check(!ResetsOwnScore(id), "losing the flag takes the access away at once");
+
 	set_cvar_string("rs_access", "bt");
+	Check(!ResetsOwnScore(id), "player without any of several flags may not reset");
+
+	SetFlags(id, ADMIN_LEVEL_H);
 	Check(ResetsOwnScore(id), "one flag of several is enough");
 
 	set_cvar_num("rs_announce", 1);

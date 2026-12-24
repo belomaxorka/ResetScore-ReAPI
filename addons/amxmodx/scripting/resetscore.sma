@@ -12,8 +12,8 @@
 
 #pragma semicolon 1
 
-#if S32_VERSION < 10000
-	#error This plugin needs slot32.inc 1.0.0 or newer
+#if S32_VERSION < 10200
+	#error This plugin needs slot32.inc 1.2.0 or newer
 #endif
 
 new const PLUGIN_NAME[] = "ResetScore";
@@ -152,7 +152,7 @@ ResetOwnScore(const id)
 		return;
 	}
 
-	if (!HasAccess(id))
+	if (!s32_has_access(id, g_szAccess))
 	{
 		s32_print(id, "%l", "NO_ACC_COM");
 		return;
@@ -232,17 +232,6 @@ bool:ResetScore(const id, const iAdmin)
 
 	ExecuteForward(g_iForwardPost, iResult, id, iAdmin, iFrags, iDeaths);
 	return true;
-}
-
-bool:HasAccess(const id)
-{
-	// read_flags() would take "0" for a real flag
-	if (!g_szAccess[0] || g_szAccess[0] == '0')
-	{
-		return true;
-	}
-
-	return (get_user_flags(id) & read_flags(g_szAccess)) != 0;
 }
 
 bool:HasScore(const id)
