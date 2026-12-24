@@ -6,6 +6,8 @@ Versions follow [semantic versioning](https://semver.org).
 
 ### Upgrading
 
+- PluginUpdater only reports this version: `rs_hide_chat` and `rs_announce` are gone, so replace the files by hand.
+- The lines `rs_hide_chat` and `rs_announce` in `configs/plugins/resetscore.cfg` do nothing any more and do no harm. You can delete them. If `rs_hide_chat` was `1`, `/rs` is seen in the chat again.
 - The new automatic reset is on after the update, also if the existing config does not have `rs_auto_reset`. To turn it off, add `rs_auto_reset "0"` to `configs/plugins/resetscore.cfg` and change the map.
 - Replace both `resetscore.amxx` and `data/lang/resetscore.txt`: the old language file does not have the new message.
 
@@ -18,6 +20,11 @@ Versions follow [semantic versioning](https://semver.org).
 
 - For developers: `resetscore.inc` and the README say that `iAdmin` is also 0 when `amx_resetscore` is used in the console of the server, and what happens while ResetScore is paused.
 - Long messages in Bulgarian and Macedonian are no longer cut in the console.
+
+### Removed
+
+- `rs_hide_chat`: `/rs` is always seen in the chat, as it was by default.
+- `rs_announce`: the other players are not told who has reset their own score, as it was by default. A reset by an admin is still shown according to `amx_show_activity`.
 
 ## 1.2.0 - 2026-12-24
 

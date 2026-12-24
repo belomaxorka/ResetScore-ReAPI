@@ -102,7 +102,7 @@ TestTag()
 // Who may reset the own score, and who sees and hears what
 public TestOwnResets()
 {
-	new iTotal = sizeof(ACCESS) * sizeof(COOLDOWNS) * 2 * sizeof(SCORES) * 2 * 2 * 2 * 2 * 2;
+	new iTotal = sizeof(ACCESS) * sizeof(COOLDOWNS) * 2 * sizeof(SCORES) * 2 * 2 * 2;
 
 	for (new i = 0; i < PER_FRAME && g_iCase < iTotal; i++)
 	{
@@ -123,14 +123,11 @@ public TestOwnResets()
 TestOwnReset(iCase)
 {
 	new iAccess = Next(iCase, sizeof(ACCESS)), iCooldown = Next(iCase, sizeof(COOLDOWNS)), iRecent = Next(iCase, 2);
-	new iScore = Next(iCase, sizeof(SCORES)), iCancel = Next(iCase, 2), iSound = Next(iCase, 2), iAnnounce = Next(iCase, 2);
-	new iChat = Next(iCase, 2), iHide = Next(iCase, 2);
+	new iScore = Next(iCase, sizeof(SCORES)), iCancel = Next(iCase, 2), iSound = Next(iCase, 2), iChat = Next(iCase, 2);
 
 	Prepare(COOLDOWNS[iCooldown], bool:iRecent);
 	set_cvar_string("rs_access", ACCESS[iAccess]);
 	set_cvar_num("rs_sound", iSound);
-	set_cvar_num("rs_announce", iAnnounce);
-	set_cvar_num("rs_hide_chat", iHide);
 	SetScore(SCORES[iScore][0], SCORES[iScore][1]);
 	g_bCancel = bool:iCancel;
 	Forget();
@@ -138,7 +135,7 @@ TestOwnReset(iCase)
 	new iResult = iChat ? CmdChat(g_iPlayer) : CmdConsole(g_iPlayer);
 
 	// What the README promises
-	new szAnswer[192], szRounded[192], szAnnounce[192];
+	new szAnswer[192], szRounded[192];
 	new bool:bWaits = iRecent && COOLDOWNS[iCooldown] > 0;
 	new bool:bReset;
 
@@ -162,30 +159,25 @@ TestOwnReset(iCase)
 		formatex(szAnswer, charsmax(szAnswer), "^3%L", g_iPlayer, "RS_SUCCESS");
 	}
 
-	if (bReset && iAnnounce)
-	{
-		formatex(szAnnounce, charsmax(szAnnounce), "^3%L", g_iOther, "RS_ANNOUNCE", "Player");
-	}
-
 	new bool:bScore = bReset ? IsScore(0, 0) : IsScore(SCORES[iScore][0], SCORES[iScore][1]);
 	new bool:bAnswer = IsChat(g_iPlayer, szAnswer) || (bWaits && IsChat(g_iPlayer, szRounded));
-	new bool:bOthers = IsChat(g_iOther, szAnnounce) && IsChat(g_iBoss, szAnnounce);
+	new bool:bOthers = !g_iChats[g_iOther] && !g_iChats[g_iBoss];
 	new bool:bSound = g_iSounds[g_iPlayer] == (bReset && iSound ? 1 : 0) && !g_iSounds[g_iOther] && !g_iSounds[g_iBoss];
-	new bool:bHidden = iResult == (!iChat ? PLUGIN_HANDLED : iHide ? PLUGIN_HANDLED_MAIN : PLUGIN_CONTINUE);
+	new bool:bVisible = iResult == (iChat ? PLUGIN_CONTINUE : PLUGIN_HANDLED);
 	new bool:bCooldown = MustWait() == (COOLDOWNS[iCooldown] > 0 && (iRecent || bReset));
 
-	if (!(bScore && bAnswer && bOthers && bSound && bHidden && bCooldown) && ++g_iWrong <= 5)
+	if (!(bScore && bAnswer && bOthers && bSound && bVisible && bCooldown) && ++g_iWrong <= 5)
 	{
-		Check(false, "%s, rs_access ^"%s^", rs_cooldown %d, rs_sound %d, rs_announce %d, rs_hide_chat %d, %s, score %d:%d%s. Wrong:%s%s%s%s%s%s", iChat ? "/rs" : "rs",
-			ACCESS[iAccess], COOLDOWNS[iCooldown], iSound, iAnnounce, iHide, iRecent ? "second try" : "first try", SCORES[iScore][0], SCORES[iScore][1], iCancel ? ", cancelled by a plugin" : "",
-			bScore ? "" : " score", bAnswer ? "" : " answer", bOthers ? "" : " announcement", bSound ? "" : " sound", bHidden ? "" : " chat", bCooldown ? "" : " next try");
+		Check(false, "%s, rs_access ^"%s^", rs_cooldown %d, rs_sound %d, %s, score %d:%d%s. Wrong:%s%s%s%s%s%s", iChat ? "/rs" : "rs",
+			ACCESS[iAccess], COOLDOWNS[iCooldown], iSound, iRecent ? "second try" : "first try", SCORES[iScore][0], SCORES[iScore][1], iCancel ? ", cancelled by a plugin" : "",
+			bScore ? "" : " score", bAnswer ? "" : " answer", bOthers ? "" : " message to the others", bSound ? "" : " sound", bVisible ? "" : " chat", bCooldown ? "" : " next try");
 	}
 }
 
 // What happens after a death. A suicide is the last digit of the case: the first half are deaths by the world
 public TestAutoResets()
 {
-	new iHalf = 2 * sizeof(ACCESS) * sizeof(COOLDOWNS) * 2 * sizeof(SCORES) * 2 * 2 * 2;
+	new iHalf = 2 * sizeof(ACCESS) * sizeof(COOLDOWNS) * 2 * sizeof(SCORES) * 2 * 2;
 
 	for (new i = 0; i < PER_FRAME && g_iCase < iHalf; i++)
 	{
@@ -222,14 +214,13 @@ public TestAutoResetsAfterSuicide(const iTotal)
 DieInCase(iCase)
 {
 	new iAuto = Next(iCase, 2), iAccess = Next(iCase, sizeof(ACCESS)), iCooldown = Next(iCase, sizeof(COOLDOWNS)), iRecent = Next(iCase, 2);
-	new iScore = Next(iCase, sizeof(SCORES)), iCancel = Next(iCase, 2), iSound = Next(iCase, 2), iAnnounce = Next(iCase, 2);
+	new iScore = Next(iCase, sizeof(SCORES)), iCancel = Next(iCase, 2), iSound = Next(iCase, 2);
 
 	rg_round_respawn(g_iPlayer);
 	Prepare(COOLDOWNS[iCooldown], bool:iRecent);
 	set_cvar_num("rs_auto_reset", iAuto);
 	set_cvar_string("rs_access", ACCESS[iAccess]);
 	set_cvar_num("rs_sound", iSound);
-	set_cvar_num("rs_announce", iAnnounce);
 	SetScore(SCORES[iScore][0], SCORES[iScore][1]);
 	g_bCancel = bool:iCancel;
 	Forget();
@@ -249,7 +240,7 @@ DieInCase(iCase)
 CheckAutoReset(iCase)
 {
 	new iAuto = Next(iCase, 2), iAccess = Next(iCase, sizeof(ACCESS)), iCooldown = Next(iCase, sizeof(COOLDOWNS)), iRecent = Next(iCase, 2);
-	new iScore = Next(iCase, sizeof(SCORES)), iCancel = Next(iCase, 2), iSound = Next(iCase, 2), iAnnounce = Next(iCase, 2);
+	new iScore = Next(iCase, sizeof(SCORES)), iCancel = Next(iCase, 2), iSound = Next(iCase, 2);
 
 	// What the README promises
 	new bool:bReset = iAuto && !equal(ACCESS[iAccess], "m") && !iScore && !iCancel;
@@ -268,16 +259,16 @@ CheckAutoReset(iCase)
 
 	if (!(bScore && bAnswer && bOthers && bSound && bCooldown) && ++g_iWrong <= 5)
 	{
-		Check(false, "%s, rs_auto_reset %d, rs_access ^"%s^", rs_cooldown %d%s, rs_sound %d, rs_announce %d, score %d:%d%s. Wrong:%s%s%s%s%s", iCase ? "suicide" : "death by the world", iAuto,
-			ACCESS[iAccess], COOLDOWNS[iCooldown], iRecent ? " after an own reset" : "", iSound, iAnnounce, SCORES[iScore][0], SCORES[iScore][1], iCancel ? ", cancelled by a plugin" : "",
-			bScore ? "" : " score", bAnswer ? "" : " answer", bOthers ? "" : " announcement", bSound ? "" : " sound", bCooldown ? "" : " next try");
+		Check(false, "%s, rs_auto_reset %d, rs_access ^"%s^", rs_cooldown %d%s, rs_sound %d, score %d:%d%s. Wrong:%s%s%s%s%s", iCase ? "suicide" : "death by the world", iAuto,
+			ACCESS[iAccess], COOLDOWNS[iCooldown], iRecent ? " after an own reset" : "", iSound, SCORES[iScore][0], SCORES[iScore][1], iCancel ? ", cancelled by a plugin" : "",
+			bScore ? "" : " score", bAnswer ? "" : " answer", bOthers ? "" : " message to the others", bSound ? "" : " sound", bCooldown ? "" : " next try");
 	}
 }
 
 // amx_resetscore depends on none of the settings for players, only on amx_show_activity
 public TestAdminResets()
 {
-	new iTotal = 2 * sizeof(COOLDOWNS) * 2 * 2 * 2 * 2 * 2 * 6;
+	new iTotal = 2 * sizeof(COOLDOWNS) * 2 * 2 * 2 * 2 * 6;
 
 	for (new i = 0; i < PER_FRAME && g_iCase < iTotal; i++)
 	{
@@ -298,12 +289,11 @@ public TestAdminResets()
 TestAdminReset(iCase)
 {
 	new iDenied = Next(iCase, 2), iCooldown = Next(iCase, sizeof(COOLDOWNS)), iRecent = Next(iCase, 2), iScore = Next(iCase, 2);
-	new iCancel = Next(iCase, 2), iSound = Next(iCase, 2), iAnnounce = Next(iCase, 2), iActivity = Next(iCase, 6);
+	new iCancel = Next(iCase, 2), iSound = Next(iCase, 2), iActivity = Next(iCase, 6);
 
 	Prepare(COOLDOWNS[iCooldown], bool:iRecent);
 	set_cvar_string("rs_access", iDenied ? "m" : "");
 	set_cvar_num("rs_sound", iSound);
-	set_cvar_num("rs_announce", iAnnounce);
 	set_cvar_num("amx_show_activity", iActivity);
 	SetScore(SCORES[iScore][0], SCORES[iScore][1]);
 	g_bCancel = bool:iCancel;
@@ -327,8 +317,8 @@ TestAdminReset(iCase)
 
 	if (!(bScore && bAnswer && bQuiet && bPlayers && bAdmins && bCooldown) && ++g_iWrong <= 5)
 	{
-		Check(false, "amx_resetscore, rs_access ^"%s^", rs_cooldown %d%s, rs_sound %d, rs_announce %d, amx_show_activity %d, score %d:%d%s. Wrong:%s%s%s%s%s%s", iDenied ? "m" : "",
-			COOLDOWNS[iCooldown], iRecent ? " after an own reset" : "", iSound, iAnnounce, iActivity, SCORES[iScore][0], SCORES[iScore][1], iCancel ? ", cancelled by a plugin" : "",
+		Check(false, "amx_resetscore, rs_access ^"%s^", rs_cooldown %d%s, rs_sound %d, amx_show_activity %d, score %d:%d%s. Wrong:%s%s%s%s%s%s", iDenied ? "m" : "",
+			COOLDOWNS[iCooldown], iRecent ? " after an own reset" : "", iSound, iActivity, SCORES[iScore][0], SCORES[iScore][1], iCancel ? ", cancelled by a plugin" : "",
 			bScore ? "" : " score", bAnswer ? "" : " answer", bQuiet ? "" : " message or sound", bPlayers ? "" : " activity for players", bAdmins ? "" : " activity for admins", bCooldown ? "" : " next try");
 	}
 }
