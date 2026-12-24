@@ -43,7 +43,7 @@ The documentation has mistakes too. If files or scores depend on the answer, che
 
 `slot32.inc` is compiled into the plugin, servers do not need it. Its version is pinned in `ci/versions.sh`.
 
-- Call `s32_init()` once in `plugin_init`, before `AutoExecConfig()`. Print to the chat with `s32_print()`. Use nothing else from the file, the rest is internal.
+- Call `s32_init()` once in `plugin_init`, before `AutoExecConfig()`. Print to the chat with `s32_print()`, check an `_access` cvar with `s32_has_access()`, build menus with `s32_menu_*()`. The rest of the file is internal.
 - All plugins share one console message, server owners change it in `configs/slot32.ini`. Never print links anywhere else.
 - State the oldest suitable version with `#if S32_VERSION < 10000` and `#error`.
 - A function moves there only with two named users: one plugin that already has it and another one that is planned. No wrappers around what AMX Mod X or ReAPI already does, no new dependencies.
@@ -54,6 +54,8 @@ The documentation has mistakes too. If files or scores depend on the answer, che
 - **Commands.** Console commands return `PLUGIN_HANDLED`, otherwise the game answers "Unknown command". Chat commands return `PLUGIN_CONTINUE`, or `PLUGIN_HANDLED_MAIN` to hide the message without taking it from other plugins.
 - **Per-player data.** Size arrays as `MAX_PLAYERS + 1` and clear the slot in `client_putinserver`: slots are reused.
 - **Messages.** Get ids with `get_user_msgid`, never hardcode them. Fill every field with the value the game itself would send.
+- **Menus.** Build them with `s32_menu_start`, `s32_menu_item` and `s32_menu_show`: all menus look the same, the colors, brackets and numbers are added there and never written into language files. The title says what the menu controls, what to choose or asks a question. An item shows its current value: `Color: blue`, `Status: enabled`. A price, condition or property goes into round brackets with `s32_menu_note`, a command, counter or time left into square ones with `s32_menu_box`, anything else important is marked with `s32_menu_accent`. The menu stays open after a choice, `0` in a submenu goes back. Check the access again in the handler.
+- **Choices of players.** Keep them in nVault by SteamID, for a year after the last visit by default, with a `_keep_days` cvar. Never save under `STEAM_ID_LAN` and the like: many players share them.
 - **Flooding.** Anything a player can trigger that is sent to everyone needs a cooldown.
 - **Settings.** Use `create_cvar` with a description and limits, `bind_pcvar_*` to read it, and `AutoExecConfig` to create the config. Prefix cvars with a short plugin name. The description in `create_cvar` is the documentation: say what the values mean and how to turn the feature off.
 
