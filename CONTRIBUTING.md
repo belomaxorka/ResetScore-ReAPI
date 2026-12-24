@@ -65,7 +65,7 @@ The documentation has mistakes too. If files or scores depend on the answer, che
 - The plugin name in the tag is a cvar. The brackets and colors are added by the code, so language files contain only text.
 - `[en]` has every message, the other languages are translated from it with the same format specifiers. All languages AMX Mod X ships with are complete before a release.
 - New languages are welcome, an unfinished one too: AMX Mod X shows the server language or English instead of a missing text. Leave a missing key out, do not copy the English text.
-- A chat line is at most 187 bytes. Cyrillic letters take two bytes each, Chinese characters three.
+- A chat line is at most 187 bytes, a line in the console of a player 125. Cyrillic letters take two bytes each, Chinese characters three.
 
 `python tests/check_lang.py` checks this and shows what is not translated.
 
@@ -91,7 +91,7 @@ The documentation has mistakes too. If files or scores depend on the answer, che
 Every pull request goes through the same steps as a release:
 
 1. **Build.** The release files are built with AMX Mod X 1.9. There is only one set of files, it works on 1.9 and 1.10, on Linux and Windows. A build with 1.10 checks that the source compiles there too.
-2. **Test.** The release files are started on a real ReHLDS server with 1.9 and 1.10, on Linux and Windows. `tests/myplugin_test.sma` runs the commands on behalf of bots and checks the result.
+2. **Test.** The release archive is installed on a real ReHLDS server and started with 1.9 and 1.10, on Linux and Windows. `tests/myplugin_test.sma` runs the commands on behalf of bots and checks the result.
 
 Add a check for every fixed bug and call every native and forward at least once. A version or a system is supported only if all of this passes on it.
 

@@ -19,6 +19,7 @@ jobs:
             echo "::error::Tag is $GITHUB_REF_NAME, but PLUGIN_VERSION is $version"
             exit 1
           fi
+          bash ci/notes.sh "$version"
 
   build:
     needs: version
@@ -41,4 +42,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           bash ci/notes.sh "${GITHUB_REF_NAME#v}" > notes.md
-          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md
+          # A fix of an old version must not become the latest one: the updater and the download links lead there
+          newest=$({ echo "$GITHUB_REF_NAME"; gh release list --exclude-pre-releases --limit 1000 --json tagName --jq '.[].tagName'; } | sort -V | tail -n 1)
+          [ "$newest" = "$GITHUB_REF_NAME" ] && latest=true || latest=false
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --latest=$latest --title "$GITHUB_REF_NAME" --notes-file notes.md
