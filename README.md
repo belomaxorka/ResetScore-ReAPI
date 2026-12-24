@@ -105,7 +105,7 @@ Other plugins can reset the score, cancel a reset or learn about it. Everything 
 | `rs_reset_post` | Called after a reset, gets the old frags and deaths |
 | `rs_reset_player` | Resets the score of a player |
 
-For example, players with less than 10 deaths may not reset the score:
+For example, the score of players with less than 10 deaths may be reset only by an admin in the game. The console of the server and other plugins have `iAdmin` 0 too, like a player who does it without help:
 
 ```pawn
 #include <amxmodx>
