@@ -1,4 +1,4 @@
-// Checks the command for admins and the access by flags. Bots get no messages, these are checked in the game. Starts after resetscore_api.sma and stops the server
+// Checks the command for admins and the access by flags. Bots get no messages, these are checked in the game. Starts after resetscore_api.sma
 #include <amxmodx>
 #include <fakemeta>
 #include <reapi>
@@ -40,8 +40,8 @@ public RunTests()
 	TestAccess();
 	TestAdmin();
 
-	Write("DONE");
-	server_cmd("quit");
+	// Goes on in resetscore_settings.sma
+	server_cmd("changelevel de_nuke");
 }
 
 TestAccess()
