@@ -30,6 +30,7 @@ new Float:g_flNextReset[MAX_PLAYERS + 1];
 new Float:g_flCooldown;
 new bool:g_bHideChat;
 new bool:g_bSound;
+new bool:g_bAnnounce;
 new g_szAccess[32];
 
 public plugin_natives()
@@ -55,6 +56,7 @@ public plugin_init()
 	bind_pcvar_num(create_cvar("rs_hide_chat", "0", _, "Hide the /rs command from the chat", true, 0.0, true, 1.0), g_bHideChat);
 	bind_pcvar_string(create_cvar("rs_access", "", _, "Flags from users.ini that allow to reset the own score, any of them is enough. Empty for everyone"), g_szAccess, charsmax(g_szAccess));
 	bind_pcvar_num(create_cvar("rs_sound", "1", _, "Play a sound after a reset", true, 0.0, true, 1.0), g_bSound);
+	bind_pcvar_num(create_cvar("rs_announce", "0", _, "Tell the other players in the chat who has reset the own score", true, 0.0, true, 1.0), g_bAnnounce);
 	AutoExecConfig(true, "resetscore");
 
 	g_iMsgScoreInfo = get_user_msgid("ScoreInfo");
@@ -183,6 +185,26 @@ ResetOwnScore(const id)
 	if (g_bSound)
 	{
 		client_cmd(id, "spk %s", SOUND_RESET);
+	}
+
+	if (g_bAnnounce)
+	{
+		AnnounceReset(id);
+	}
+}
+
+AnnounceReset(const id)
+{
+	new szName[MAX_NAME_LENGTH];
+	get_user_name(id, szName, charsmax(szName));
+
+	for (new iPlayer = 1; iPlayer <= MaxClients; iPlayer++)
+	{
+		// The player has already got RS_SUCCESS
+		if (iPlayer != id && is_user_connected(iPlayer))
+		{
+			s32_print(iPlayer, "%l", "RS_ANNOUNCE", szName);
+		}
 	}
 }
 

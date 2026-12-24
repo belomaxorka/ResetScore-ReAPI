@@ -80,6 +80,7 @@ The plugin creates `addons/amxmodx/configs/plugins/resetscore.cfg` on the first 
 | `rs_hide_chat` | `0` | Hide the `/rs` command from the chat |
 | `rs_access` | | Flags from `users.ini` that allow to reset the own score, for example `t`. With several flags any of them is enough. Empty for everyone |
 | `rs_sound` | `1` | Play a sound after a reset, `0` to turn it off |
+| `rs_announce` | `0` | `1` to tell the other players in the chat who has reset their score. Resets by an admin are shown according to `amx_show_activity` |
 | `rs_tag` | `ResetScore` | Tag before the messages, up to 31 bytes. The brackets are added by the plugin. Empty for no tag. Not used if all Slot32 plugins on the server have one tag, see below |
 
 An existing config is never overwritten. To get cvars added by a newer version, delete the file or add them by hand.

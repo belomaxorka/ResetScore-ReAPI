@@ -7,13 +7,14 @@ Versions follow [semantic versioning](https://semver.org).
 ### Upgrading
 
 - Replace both `resetscore.amxx` and `data/lang/resetscore.txt`: the old language file does not have the new messages.
-- The existing config stays as it is. To change the new settings, add `rs_access` and `rs_sound` to `configs/plugins/resetscore.cfg`.
+- The existing config stays as it is. To change the new settings, add `rs_access`, `rs_sound` and `rs_announce` to `configs/plugins/resetscore.cfg`.
 
 ### Added
 
 - `amx_resetscore <name or #userid>`: admins reset the score of another player.
 - `rs_access`: only players with one of these flags may reset their score. Everyone may by default.
 - `rs_sound`: turns the sound off.
+- `rs_announce`: tells the other players in the chat who has reset their score. Off by default.
 - For developers: other plugins can reset the score, cancel a reset and learn about it, see `resetscore.inc`.
 - `chat_tag` in `configs/slot32.ini`: one tag in the chat for all Slot32 plugins on the server, instead of `rs_tag`. Empty by default.
 - A line with a link to the project in the console of the players, once in 5 minutes. To turn it off, set `console_ad = 0` in `configs/slot32.ini`.
