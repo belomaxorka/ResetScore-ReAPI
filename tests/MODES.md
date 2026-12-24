@@ -21,3 +21,15 @@ Every reset by a bot also checks that life, team, money, health, weapons and the
 | Full server | Yes | The last slot works too | Bots, 32 players |
 | Reset by an admin | Yes | The name, a part of it or the userid is enough. Admins with immunity are protected | Bots, `de_inferno` |
 | HLTV | Not relevant | HLTV has no score and sends no commands | |
+
+## Settings together
+
+Settings that take part in one decision are checked in every combination by `resetscore_settings.sma`, with the values that matter: off, on, default and a wrong one. The messages and sounds for bots are caught there, so it also checks who gets which.
+
+| Decision | Settings and states | What wins |
+| --- | --- | --- |
+| Whether players reset their own score | `rs_access`, `rs_cooldown`, a reset just before, the score, a plugin that cancels the reset | No access, then the cooldown, then a zero score, then the other plugin. The player gets one answer, about the first of them; the other plugin explains its reason itself. A refusal does not start the cooldown |
+| Who hears about it | The same and `rs_sound`, `rs_announce` | Only after a real reset: the sound for the player, the announcement for all the others. The two do not depend on each other |
+| Whether `/rs` is seen in the chat | The same and `rs_hide_chat` | Only `rs_hide_chat`, whatever the answer is. The console commands never get to the chat |
+| Reset by an admin | `amx_show_activity` and all the settings above | None of our settings matters: no waiting, no sound, no announcement, and the cooldown of the player stays as it was. `amx_show_activity` decides who sees it |
+| Tag before the messages | `rs_tag`, `chat_tag` of `slot32.ini` | `chat_tag`. Without both there are no brackets |
