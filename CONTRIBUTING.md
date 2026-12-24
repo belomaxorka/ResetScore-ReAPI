@@ -26,7 +26,7 @@ Only `addons/` gets into the archives; everything else is marked `export-ignore`
 
 Before using a native, forward or game message, look it up in the original source. Memory, forums and other plugins do not count.
 
-- AMX Mod X: the include files in `.deps/` for the version you build with, [the API reference](https://www.amxmodx.org/api/), and [the source code](https://github.com/alliedmodders/amxmodx) when the description is not enough. The reference shows the newest version, so check that the native exists in 1.9.
+- AMX Mod X: the include files in `.deps/` for the version you build with, [the API reference](https://www.amxmodx.org/api/), and [the source code](https://github.com/alliedmodders/amxmodx) when the description is not enough. The reference shows the newest version, so check that the native exists in 1.9. Do not use `is_user_authorized`: only the builds of 1.9 since the end of 2025 have it, and servers may run an older one.
 - ReAPI: [its include files](https://github.com/rehlds/ReAPI/tree/master/reapi/extra/amxmodx/scripting/include).
 - What the game really does: [ReGameDLL_CS](https://github.com/rehlds/ReGameDLL_CS) and [ReHLDS](https://github.com/rehlds/ReHLDS).
 - Pawn: [the language guide](https://www.compuphase.com/pawn/pawn.htm). AMX Mod X uses an old branch of the language.
